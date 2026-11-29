@@ -144,7 +144,7 @@
           "map_aircraft": "Vliegtuigen op de kaart",
           "look_up_routes": "Vluchtroutes opzoeken",
           "look_up_photos": "Foto's van vliegtuigen opzoeken",
-          "watchlist": "Watchlist",
+          "watchlist": "Volglijst",
           "aircraft_database": "Vliegtuigdatabase downloaden",
           "units": "Eenheden",
           "follow_units": "Sensoren met een eigen eenheid laten meegaan"
@@ -516,7 +516,7 @@
     },
     "event": {
       "watchlist": {
-        "name": "Watchlist",
+        "name": "Volglijst",
         "state_attributes": {
           "event_type": {
             "state": {
