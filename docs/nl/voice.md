@@ -44,7 +44,7 @@ automation:
 
 Er wordt niets in je configuratiemap geschreven, er hoeft niets herstart, en je kunt de zinnen in de interface aanpassen. `question` is `overhead`, `count`, `closest`, `traffic`, `route`, `last_passage`, `highest`, `fastest`, `furthest`, `emergency` of `aircraft`; `traffic` neemt ook `kind`, en dat is `military`, `helicopter` of `drone`.
 
-`aircraft` gaat over één toestel dat je noemt in het veld met die naam, op hexcode, roepnaam of registratie, zoals het toestel van een [watchlist](watchlist.md)-event: *"KLM 123, een Boeing 737-800, zit 22,3 kilometer naar het noorden, 3.700 meter hoog en stijgend."*, met waar het vandaan komt en heen gaat als de route bekend is. Het is alleen een actie: Assist heeft er geen zinnen voor, omdat een roepnaam niet iets is wat het betrouwbaar verstaat.
+`aircraft` gaat over één toestel dat je noemt in het veld met die naam, op hexcode, callsign of registratie, zoals het toestel van een [watchlist](watchlist.md)-event: *"KLM 123, een Boeing 737-800, zit 22,3 kilometer naar het noorden, 3.700 meter hoog en stijgend."*, met waar het vandaan komt en heen gaat als de route bekend is. Het is alleen een actie: Assist heeft er geen zinnen voor, omdat een callsign niet iets is wat het betrouwbaar verstaat.
 
 De formulering blijft van ons. `adsb_station.speak` geeft een afgemaakte zin terug — callsign gespeld of maatschappij genoemd, hoogte afgerond, eenheden en decimaalteken passend bij de taal — zodat de automatisering drie regels is en geen template vol `round()`.
 
@@ -75,6 +75,6 @@ Lezen twee van je entries een antenne, dan antwoordt de eerste op naam. Assist i
 
 ## Een AI-assistent
 
-Een spraakassistent die via een AI-model praat, zoals OpenAI, Google Gemini, Anthropic of Ollama, met **Assist** aangevinkt in de instellingen van die assistent, krijgt de tien vragen als hulpmiddel, plus één extra: wat een toestel dat je noemt is, waar het is en waar het heen gaat, op roepnaam, registratie of hexcode. *"Waar is KLM 123 nu?"* werkt daar dus, ook al heeft Assist zelf er geen zin voor. Het model kiest de vraag en zegt het antwoord in eigen woorden; de cijfers komen van je ontvanger, en de hulpmiddelen lezen alleen.
+Een spraakassistent die via een AI-model praat, zoals OpenAI, Google Gemini, Anthropic of Ollama, met **Assist** aangevinkt in de instellingen van die assistent, krijgt de tien vragen als hulpmiddel, plus één extra: wat een toestel dat je noemt is, waar het is en waar het heen gaat, op callsign, registratie of hexcode. *"Waar is KLM 123 nu?"* werkt daar dus, ook al heeft Assist zelf er geen zin voor. Het model kiest de vraag en zegt het antwoord in eigen woorden; de cijfers komen van je ontvanger, en de hulpmiddelen lezen alleen.
 
 Hiervoor zijn geen zinsbestanden nodig. Vanaf Home Assistant 2026.10 biedt de integratie de hulpmiddelen zelf aan; daarvoor gaf Home Assistant ze uit zichzelf door.
