@@ -77,9 +77,13 @@ On top of the decoder it reads the feeders that keep a status page on your netwo
 | [About the endpoints](docs/en/endpoints.md) | What is read, how often, and what it costs |
 | [Troubleshooting](docs/en/troubleshooting.md) | When something is not there, what it cannot do, and removing it |
 
-## Languages
+## Translating
 
-The integration speaks English and Dutch: the entity names and the setup, and the answers it gives out loud. Home Assistant shows English for any other language. A translation is welcome: the texts Home Assistant shows and the spoken answers are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in the browser. The Assist sentences come by pull request; the [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) issue says what is involved.
+The integration speaks English and Dutch: the entity names and the setup, and the answers it gives out loud. Home Assistant shows English for any other language, so your language is welcome too.
+
+Translating is done on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in your browser; no programming knowledge or GitHub account is needed. A partial translation helps as well: anything left out stays in English until someone fills it in. The questions Assist understands come by pull request; the [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) issue says what is involved.
+
+[![Translation status per language](https://hosted.weblate.org/widget/ads-b-station/open-graph.png)](https://hosted.weblate.org/engage/ads-b-station/)
 
 ## Upgrading
 
