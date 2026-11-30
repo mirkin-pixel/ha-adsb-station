@@ -79,7 +79,7 @@ On top of the decoder it reads the feeders that keep a status page on your netwo
 
 ## Languages
 
-The integration speaks English and Dutch: the entity names and the setup, and the answers it gives out loud. Home Assistant shows English for any other language. A translation is welcome: the texts Home Assistant shows are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in the browser. The spoken answers and the Assist sentences come by pull request; the [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) issue says what is involved.
+The integration speaks English and Dutch: the entity names and the setup, and the answers it gives out loud. Home Assistant shows English for any other language. A translation is welcome: the texts Home Assistant shows and the spoken answers are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in the browser. The Assist sentences come by pull request; the [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) issue says what is involved.
 
 ## Upgrading
 
