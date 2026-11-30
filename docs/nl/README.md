@@ -49,9 +49,13 @@ Geen Marktplaats? Kopieer `custom_components/adsb_station` naar de map `custom_c
 | [Over de endpoints](endpoints.md) | Wat er gelezen wordt, hoe vaak, en wat het kost |
 | [Problemen oplossen](troubleshooting.md) | Als er iets niet is, wat hij niet kan, en verwijderen |
 
-## Talen
+## Vertalen
 
-De integratie spreekt Engels en Nederlands: de namen van de entiteiten en de configuratie, en de antwoorden die hij hardop geeft. Voor elke andere taal toont Home Assistant Engels. Een vertaling is welkom: de teksten die Home Assistant toont en de gesproken antwoorden vertaal je op [Weblate](https://hosted.weblate.org/engage/ads-b-station/), gewoon in de browser. De Assist-zinnen komen via een pull request; het issue [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) legt uit wat daarbij komt kijken.
+Spreekt de integratie jouw taal nog niet? Je kunt helpen: de namen van de entiteiten, de configuratie en de antwoorden die hij hardop geeft zijn allemaal te vertalen, en de kaart hieronder laat zien hoe ver elke taal is.
+
+Vertalen doe je op [Weblate](https://hosted.weblate.org/engage/ads-b-station/), gewoon in je browser, en je hoeft er niet voor te kunnen programmeren. Je logt in met een e-mailadres, of met een account dat je al hebt, zoals GitHub, GitLab of Google. Een halve vertaling helpt ook: wat ontbreekt blijft Engels tot iemand het invult. De vragen die Assist begrijpt komen via een pull request; het issue [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) legt uit wat daarbij komt kijken.
+
+[![Vertaalstatus per taal](https://hosted.weblate.org/widget/ads-b-station/open-graph.png)](https://hosted.weblate.org/engage/ads-b-station/)
 
 ## Bijwerken
 
