@@ -20,12 +20,15 @@ import json
 from pathlib import Path
 from string import Formatter
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 
+from custom_components.adsb_station import speech
 from custom_components.adsb_station.speech import (
     _DECIMAL,
     _THOUSANDS,
+    ANSWERS,
     DEFAULT_LANGUAGE,
     PHRASES,
     SECTORS,
@@ -84,15 +87,33 @@ def test_every_translation_fits_english(path: Path) -> None:
     )
 
 
-@pytest.mark.parametrize("language", sorted(PHRASES))
-def test_every_spoken_language_fits_english(language: str) -> None:
-    """Test that a spoken language has only English's phrases and directions."""
-    _fits(PHRASES[DEFAULT_LANGUAGE], PHRASES[language], f"PHRASES[{language}]")
-    _fits(
-        SECTORS[DEFAULT_LANGUAGE],
-        SECTORS.get(language, {}),
-        f"SECTORS[{language}]",
+@pytest.mark.parametrize(
+    "path", sorted(ANSWERS.glob("*.json")), ids=lambda path: path.stem
+)
+def test_every_spoken_language_fits_english(path: Path) -> None:
+    """Test that a spoken language has only English's parts, keys and placeholders.
+
+    Every file, also one not spoken yet because it cannot write a number.
+    """
+    english = _load(ANSWERS / f"{DEFAULT_LANGUAGE}.json")
+    table = _load(path)
+    assert set(table) <= set(english), path.name
+    for part, texts in table.items():
+        _fits(english[part], texts, f"{path.name} {part}")
+
+
+def test_a_spoken_language_without_numbers_answers_in_english(
+    tmp_path: Path,
+) -> None:
+    """Test that a file a translator has not given the separators is not spoken."""
+    (tmp_path / "en.json").write_text(
+        json.dumps({"phrases": {}, "numbers": {"thousands": ",", "decimal": "."}})
     )
+    (tmp_path / "de.json").write_text(
+        json.dumps({"phrases": {}, "numbers": {"thousands": "."}})
+    )
+    with patch.object(speech, "ANSWERS", tmp_path):
+        assert set(speech._tables()) == {"en"}
 
 
 def test_english_says_everything() -> None:
@@ -121,8 +142,8 @@ def test_every_spoken_language_is_one_home_assistant_can_hand_over() -> None:
     """Test that a spoken language is a base code, the only kind we match.
 
     `language_of` reads `pt-BR` as `pt`, so a table keyed `pt-BR` would never
-    be spoken. The JSON files can carry a region; the tables cannot.
+    be spoken. The texts in Home Assistant can carry a region; the answers cannot.
     """
-    for language in PHRASES:
-        assert language.isalpha(), language
-        assert language == language.lower(), language
+    for path in ANSWERS.glob("*.json"):
+        assert path.stem.isalpha(), path.name
+        assert path.stem == path.stem.lower(), path.name

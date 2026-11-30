@@ -112,7 +112,7 @@ Linux, so the same `pytest` runs in both places.
 | `sensor.py`, `binary_sensor.py`, `button.py`, `text.py` | The entities |
 | `geo_location.py` | The aircraft on the map, one entity each while in range |
 | `services.py`, `watchlist.py` | The actions, and editing the watchlist from them and from the text boxes |
-| `intent.py`, `speech.py` | The spoken questions, and the words of their answers |
+| `intent.py`, `speech.py`, `answers/` | The spoken questions, and the words of their answers |
 | `card.py`, `websocket.py`, `trails.py` | Serving the dashboard card, the sky it subscribes to, and the trails behind the aircraft |
 | `diagnostics.py` | The diagnostics download |
 | `config_flow.py` | Setting a station up, reconfiguring it, and its options |
@@ -183,31 +183,29 @@ key English no longer has, or a placeholder English does not fill in.
 
 A new language comes in two parts, and the first is useful on its own.
 
-**1. What Home Assistant shows.** This is translated on
-[Weblate](https://hosted.weblate.org/engage/ads-b-station/): add the language
-there and translate in the browser, without a pull request of your own. Weblate
-keeps the keys and anything in braces, such as `{station}`, as they are, and
-sends the result back as a pull request. Anything left untranslated is shown in
+**1. What Home Assistant shows, and what the station says out loud.** Both
+are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/),
+in two components: *integration* for `translations/<code>.json`, and *answers*
+for `answers/<code>.json`, the spoken answers. Add the language there and
+translate in the browser, without a pull request of your own. Weblate keeps the
+keys and anything in braces, such as `{station}`, as they are, and sends the
+result back as a pull request. Anything left untranslated is shown or said in
 English, so a partial translation is welcome and can be finished later, by you
 or someone else.
 
-**2. What the station says out loud, and what it understands.** These belong
-together: an answer nobody can ask for is no use, and neither is a question
-that is answered in English. Both are keyed by the language alone, without a
-region, because that is all Home Assistant's language is matched on here: a
-`pt` table answers `pt-BR` and `pt-PT` alike. This part comes by pull request;
-announce it with the *New language* issue first, so nobody translates the same
-thing twice.
+The spoken answers are keyed by the language alone, without a region, because
+that is all Home Assistant's language is matched on here: a `pt` file answers
+`pt-BR` and `pt-PT` alike. They are only spoken once the two number separators
+under *numbers* are filled in: they are how the language writes 3,700 and 2.5,
+and the wrong way round turns a height into a different number.
 
-- In `speech.py`, add a `<code>` entry to `PHRASES` and to `SECTORS` with the
-  keys of the `en` entry; a phrase you leave out is said in English. Add one
-  to `_THOUSANDS` and `_DECIMAL` as well, which are required: they are how the
-  language writes 3,700 and 2.5, and the wrong way round turns a height into a
-  different number.
-- Add `sentences/<code>/adsb_station.yaml`, with `language: <code>` and an
-  entry for every intent in the English file. Write the questions the way
-  people actually ask them, not as a translation of the English ones; this
-  part needs a native or daily speaker more than any other.
+**2. What Assist understands.** Add `sentences/<code>/adsb_station.yaml`,
+with `language: <code>` and an entry for every intent in the English file. Write
+the questions the way people actually ask them, not as a translation of the
+English ones; this part needs a native or daily speaker more than any other. It
+is not on Weblate, because a language needs its own forms of a question rather
+than a copy of the English ones, so it comes by pull request. Announce it with
+the *New language* issue first, so nobody translates the same thing twice.
 
 **Not part of a translation:** the pages under `docs/` and the README. They are
 fifteen pages per language, an index among them, and are kept in English and
