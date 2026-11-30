@@ -262,21 +262,22 @@ breaking change.
 
 ## Releases
 
-The standard Marketplace flow, the same as HACS before it: bump `version` in `manifest.json`, merge to the default
-branch, then publish a GitHub release with a matching tag, `v1.0.0` for
-version `1.0.0`. The release workflow checks that the tag matches the manifest
-version, runs every check a pull request runs on the tagged code, and only then
-attaches a zip of the integration to the release, with its SHA-256 beside it.
+A release is published from GitHub, with a tag such as `v1.6.0`, or `v1.6.0b1`
+for a beta. `manifest.json` says `0.0.0` in the repository: the release
+workflow writes the version of the tag into it, runs every check a pull request
+runs on the tagged code, and only then attaches a zip of the integration to the
+release, with its SHA-256 beside it. The Marketplace installs that zip, so its
+version is the one users see.
 A release whose checks fail gets no zip, so the Marketplace cannot install it:
 fix the cause, then publish a new release.
 
 The release notes start from the draft that Release Drafter keeps up to date
 after every merge. Its list of changes is sorted by label: give a pull request
-`enhancement` for something new and `bug` for a fix, and a release pull request
-`release`, which leaves it out. Pull requests from Weblate and Dependabot are
+`enhancement` for something new and `bug` for a fix, or `release` to leave it
+out. Pull requests from Weblate and Dependabot are
 labelled by themselves; anything else is listed under Other changes. Before publishing, write the story of the
-release at the top of the draft, thank whoever reported or contributed, and set
-the tag to the version in `manifest.json`. The translators on Weblate are named
+release at the top of the draft, thank whoever reported or contributed, and
+check the tag it suggests. The translators on Weblate are named
 in the draft by themselves, by `scripts/thank_translators.py`.
 
 Before each release, read what the next Home Assistant changes for custom

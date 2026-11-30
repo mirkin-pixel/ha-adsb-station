@@ -35,8 +35,6 @@ You need Home Assistant 2025.7 or newer, and a decoder that serves an `aircraft.
 2. **Add your station.** Under **Settings → Devices & services → Add integration**, choose **ADS-B Station** and type the address of your receiver. The decoder and the feeders are found for you: one click adds the first, and the others wait under **Discovered** for a click each; see [Configuration](docs/en/configuration.md).
 3. **Put the card on a dashboard.** Edit a dashboard, add a card and pick **ADS-B Station**; see [Dashboards](docs/en/dashboards.md).
 
-No Marketplace? Copy `custom_components/adsb_station` into the `custom_components` folder of your configuration and restart.
-
 ## What it works with
 
 Anything that serves an `aircraft.json`:
