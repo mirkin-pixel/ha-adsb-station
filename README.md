@@ -3,7 +3,7 @@
 [![HACS](https://img.shields.io/badge/Home_Assistant_Marketplace-Default-purple?style=for-the-badge)](https://github.com/hacs/integration)
 [![GitHub release](https://img.shields.io/github/v/release/mirkin-pixel/ha-adsb-station?style=for-the-badge)](https://github.com/mirkin-pixel/ha-adsb-station/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/mirkin-pixel)
-[![Translation status](https://hosted.weblate.org/widget/ads-b-station/svg-badge.svg?capitalize=1)](https://hosted.weblate.org/engage/ads-b-station/)
+[![Translation status](https://img.shields.io/weblate/progress/ads-b-station?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&logo=weblate&logoColor=white&label=Translated&color=2ECCAA)](https://hosted.weblate.org/engage/ads-b-station/)
 
 **See what your own antenna hears, in Home Assistant. No cloud, no account, no API key.**
 
