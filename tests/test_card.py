@@ -54,3 +54,12 @@ def test_the_card_ships_inside_the_integration() -> None:
     assert CARD_FILE.parent.parent.name == "adsb_station"
     # The element it defines, which is what a dashboard asks for by name.
     assert 'const CARD = "adsb-station-card"' in CARD_FILE.read_text(encoding="utf-8")
+
+
+def test_the_repository_leaves_the_version_to_the_release() -> None:
+    """Test that manifest.json says 0.0.0, as the release writes the tag into it.
+
+    A version raised here by hand would never reach anyone: the zip the
+    Marketplace installs gets the version of the release tag.
+    """
+    assert json.loads(MANIFEST.read_text(encoding="utf-8"))["version"] == "0.0.0"
