@@ -36,7 +36,7 @@ version-resolver:
   default: patch
 
 template: |
-  Is ADS-B Station useful to you? A ⭐ on [GitHub](https://github.com/mirkin-pixel/ha-adsb-station) helps other spotters find it. You can also [sponsor the project](https://github.com/sponsors/mirkin-pixel), or [translate it into your language](https://hosted.weblate.org/engage/ads-b-station/).
+  Clear skies! ✈️ Every ⭐ on [GitHub](https://github.com/mirkin-pixel/ha-adsb-station) puts ADS-B Station on another spotter's radar. [Sponsoring](https://github.com/sponsors/mirkin-pixel) keeps new features coming, and on [Weblate](https://hosted.weblate.org/engage/ads-b-station/) you can bring it to your own language.
 
   The story of this release goes here.
 
