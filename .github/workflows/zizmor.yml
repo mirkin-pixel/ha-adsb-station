@@ -3,12 +3,12 @@ name: Zizmor
 # Audits the workflows themselves: actions pinned to a commit, no token left
 # behind on disk, nothing from a pull request expanded into a command. The
 # release workflow builds the zip users install, so it has to stay that way.
+# On every pull request, not only those changing a workflow: it is a required
+# check, and one that never starts would hold every merge up.
 on:
   push:
     branches: [main]
-    paths: [".github/workflows/**"]
   pull_request:
-    paths: [".github/workflows/**"]
   workflow_dispatch:
 
 permissions: {}
