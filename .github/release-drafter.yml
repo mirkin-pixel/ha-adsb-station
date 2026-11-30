@@ -8,6 +8,9 @@ sort-direction: ascending
 exclude-labels:
   - "release"
 
+# One label per category, set by type rather than by the files a pull request
+# touches: a pull request lands in every category it has a label for, and the
+# labeler gives most of them several.
 categories:
   - title: "✨ New features"
     labels:
@@ -17,17 +20,13 @@ categories:
       - "bug"
   - title: "🌍 Translations"
     labels:
-      - "translation"
-  - title: "📚 Documentation"
-    labels:
-      - "documentation"
-  - title: "🧰 Maintenance"
-    labels:
-      - "github_actions"
+      - "weblate"
   - title: "⬆️ Dependency updates"
     collapse-after: 5
     labels:
       - "dependencies"
+  - title: "🧰 Other changes"
+    labels: []
 
 version-resolver:
   minor:

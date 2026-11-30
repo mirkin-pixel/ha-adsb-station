@@ -22,3 +22,7 @@ integration:
 github_actions:
   - changed-files:
       - any-glob-to-any-file: .github/**
+
+# A pull request from Weblate, so the release notes list it under Translations.
+weblate:
+  - head-branch: ["^weblate-"]

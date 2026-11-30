@@ -270,9 +270,9 @@ fix the cause, then publish a new release.
 
 The release notes start from the draft that Release Drafter keeps up to date
 after every merge. Its list of changes is sorted by label: give a pull request
-`enhancement` for something new and `bug` for a fix; translation, documentation
-and dependency changes are labelled by themselves, and a release pull request
-gets `release`, which leaves it out. Before publishing, write the story of the
+`enhancement` for something new and `bug` for a fix, and a release pull request
+`release`, which leaves it out. Pull requests from Weblate and Dependabot are
+labelled by themselves; anything else is listed under Other changes. Before publishing, write the story of the
 release at the top of the draft, thank whoever reported, contributed or
 translated, and set the tag to the version in `manifest.json`.
 
