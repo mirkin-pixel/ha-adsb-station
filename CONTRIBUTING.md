@@ -164,14 +164,17 @@ the secrets `BOT_APP_ID` and `BOT_PRIVATE_KEY`.
 text lives in `custom_components/adsb_station/strings.json`, and is mirrored
 into `translations/en.json`; the two are identical, so a change to one belongs
 in the other. Entity names come from `translation_key`, never from a hard-coded
-`name`.
+`name`. A spoken answer goes in `answers/en.json`.
 
-That is all a contribution has to do. Every other language, Dutch included,
-may lag behind: Home Assistant shows the English text for anything a
-translation lacks, and the spoken answers fall back to English phrase by
-phrase. The translations of `translations/*.json` are made on
-[Weblate](https://hosted.weblate.org/engage/ads-b-station/), which picks up a
-new English text from `main` and sends the translations back as a pull request.
+That is all a contribution has to do. **Only the English files are edited by
+hand; Weblate owns every other language, Dutch included.** A pull request that
+changes `translations/<code>.json` or `answers/<code>.json` for another language
+runs into Weblate's own changes to the same file. Every other language may lag
+behind: Home Assistant shows the English text for anything a translation lacks,
+and the spoken answers fall back to English phrase by phrase. The translations
+are made on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), which
+picks up a new English text from `main` and sends the translations back as a
+pull request; merge that one before a release, so the release has them.
 `python scripts/translation_status.py` lists what each language is missing,
 the spoken side included.
 
