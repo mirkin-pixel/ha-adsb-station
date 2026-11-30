@@ -5,7 +5,7 @@ translation:
       - any-glob-to-any-file:
           - custom_components/adsb_station/translations/**
           - custom_components/adsb_station/sentences/**
-          - custom_components/adsb_station/speech.py
+          - custom_components/adsb_station/answers/**
 
 documentation:
   - changed-files:

@@ -3,6 +3,7 @@
 [![HACS](https://img.shields.io/badge/Home_Assistant_Marketplace-Default-purple?style=for-the-badge)](https://github.com/hacs/integration)
 [![GitHub release](https://img.shields.io/github/v/release/mirkin-pixel/ha-adsb-station?style=for-the-badge)](https://github.com/mirkin-pixel/ha-adsb-station/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/mirkin-pixel)
+[![Translation status](https://img.shields.io/weblate/progress/ads-b-station?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&logo=weblate&logoColor=white&label=Translated&color=2ECCAA)](https://hosted.weblate.org/engage/ads-b-station/)
 
 **See what your own antenna hears, in Home Assistant. No cloud, no account, no API key.**
 
@@ -78,7 +79,7 @@ On top of the decoder it reads the feeders that keep a status page on your netwo
 
 ## Languages
 
-The integration speaks English and Dutch: the entity names and the setup, and the answers it gives out loud. Home Assistant shows English for any other language. A translation is welcome, and the first part of it is a single file to fill in. [Offer one here](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml); the issue says what is involved.
+The integration speaks English and Dutch: the entity names and the setup, and the answers it gives out loud. Home Assistant shows English for any other language. A translation is welcome: the texts Home Assistant shows and the spoken answers are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in the browser. The Assist sentences come by pull request; the [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) issue says what is involved.
 
 ## Upgrading
 

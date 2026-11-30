@@ -51,7 +51,7 @@ Geen Marktplaats? Kopieer `custom_components/adsb_station` naar de map `custom_c
 
 ## Talen
 
-De integratie spreekt Engels en Nederlands: de namen van de entiteiten en de configuratie, en de antwoorden die hij hardop geeft. Voor elke andere taal toont Home Assistant Engels. Een vertaling is welkom; [bied er hier een aan](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml).
+De integratie spreekt Engels en Nederlands: de namen van de entiteiten en de configuratie, en de antwoorden die hij hardop geeft. Voor elke andere taal toont Home Assistant Engels. Een vertaling is welkom: de teksten die Home Assistant toont en de gesproken antwoorden vertaal je op [Weblate](https://hosted.weblate.org/engage/ads-b-station/), gewoon in de browser. De Assist-zinnen komen via een pull request; het issue [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) legt uit wat daarbij komt kijken.
 
 ## Bijwerken
 
