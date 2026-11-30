@@ -25,8 +25,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
       - name: Install test dependencies, then the newest Home Assistant
@@ -47,6 +49,8 @@ jobs:
       - name: Type-check
         run: mypy
       - name: Run tests
+        env:
+          HA: ${{ steps.version.outputs.ha }}
         run: |
           # Home Assistant first: it replaces httpx, which the harness imports.
           set +e
@@ -63,18 +67,19 @@ jobs:
           set -e
           # 1 is tests that failed; anything above it is the harness not starting.
           if [ "$code" -gt 1 ]; then
-            echo "::warning::The test harness does not run on Home Assistant ${{ steps.version.outputs.ha }} yet (pytest exit $code); only loading and type-checking were checked."
-            echo "The test harness does not run on Home Assistant ${{ steps.version.outputs.ha }} yet; loading every module and type-checking passed." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::The test harness does not run on Home Assistant $HA yet (pytest exit $code); only loading and type-checking were checked."
+            echo "The test harness does not run on Home Assistant $HA yet; loading every module and type-checking passed." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           exit "$code"
       - name: Get a token of the project's bot
         if: failure()
         id: bot
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-issues: write
       - name: Open or update the issue
         if: failure()
         env:
