@@ -20,14 +20,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check that manifest.json matches the release tag
+      - name: Check that the tag is a version
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          tag="${TAG#v}"
-          version="$(jq -r .version custom_components/adsb_station/manifest.json)"
-          if [ "$version" != "$tag" ]; then
-            echo "::error::manifest.json version ($version) does not match release tag ($tag)"
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(b[0-9]+)?$ ]]; then
+            echo "::error::The tag $TAG is not a version such as v1.6.0 or v1.6.0b1"
             exit 1
           fi
 
@@ -66,6 +64,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # The repository says 0.0.0; the version is the tag's, written into the
+      # manifest that ships, so publishing the draft is all a release takes.
+      - name: Write the version of the tag into manifest.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          manifest=custom_components/adsb_station/manifest.json
+          jq --indent 2 --arg version "${TAG#v}" '.version = $version' "$manifest" > manifest.tmp
+          mv manifest.tmp "$manifest"
+          grep '"version"' "$manifest"
 
       - name: Create zip and its checksum
         run: |

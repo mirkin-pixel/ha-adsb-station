@@ -28,8 +28,6 @@ Je hebt Home Assistant 2025.7 of nieuwer nodig, en een decoder die een `aircraft
 2. **Je station toevoegen.** Kies onder **Instellingen → Apparaten & diensten → Integratie toevoegen** voor **ADS-B Station** en typ het adres van je ontvanger. De decoder en de feeders worden voor je gevonden: één klik voegt de eerste toe, en de andere wachten onder **Ontdekt** op een klik per stuk; zie [Configuratie](configuration.md).
 3. **De kaart op een dashboard zetten.** Bewerk een dashboard, voeg een kaart toe en kies **ADS-B Station**; zie [Dashboards](dashboards.md).
 
-Geen Marktplaats? Kopieer `custom_components/adsb_station` naar de map `custom_components` van je configuratie en herstart.
-
 ## Documentatie
 
 | | |
