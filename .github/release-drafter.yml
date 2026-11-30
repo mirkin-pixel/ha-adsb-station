@@ -1,0 +1,50 @@
+# Keeps a draft of the next release up to date after every merge. The story
+# at the top is written by hand when publishing; the list below it is filled
+# in from the merged pull requests, by their labels.
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
+sort-direction: ascending
+exclude-labels:
+  - "release"
+
+# One label per category, set by type rather than by the files a pull request
+# touches: a pull request lands in every category it has a label for, and the
+# labeler gives most of them several.
+categories:
+  - title: "✨ New features"
+    labels:
+      - "enhancement"
+  - title: "🐛 Bug fixes"
+    labels:
+      - "bug"
+  - title: "🌍 Translations"
+    labels:
+      - "weblate"
+  - title: "⬆️ Dependency updates"
+    collapse-after: 5
+    labels:
+      - "dependencies"
+  - title: "🧰 Other changes"
+    labels: []
+
+version-resolver:
+  minor:
+    labels:
+      - "enhancement"
+  default: patch
+
+template: |
+  The story of this release goes here.
+
+  Thanks to ... for the reports, and to the translators on [Weblate](https://hosted.weblate.org/engage/ads-b-station/).
+
+  ## Upgrading
+
+  - Nothing you built on the previous version needs changing.
+
+  ## What changed
+
+  $CHANGES
+
+  **Full changelog**: https://github.com/mirkin-pixel/ha-adsb-station/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
