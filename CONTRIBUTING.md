@@ -169,10 +169,11 @@ in the other. Entity names come from `translation_key`, never from a hard-coded
 That is all a contribution has to do. Every other language, Dutch included,
 may lag behind: Home Assistant shows the English text for anything a
 translation lacks, and the spoken answers fall back to English phrase by
-phrase. What each language is missing is kept up to date in the
-[Translation status](https://github.com/mirkin-pixel/ha-adsb-station/issues?q=is%3Aissue+is%3Aopen+label%3Atranslation+%22Translation+status%22) issue, written by
-`scripts/translation_status.py` on every push to `main`. A pull request shows
-the same table in the summary of its *Translation status* run.
+phrase. The translations of `translations/*.json` are made on
+[Weblate](https://hosted.weblate.org/engage/ads-b-station/), which picks up a
+new English text from `main` and sends the translations back as a pull request.
+`python scripts/translation_status.py` lists what each language is missing,
+the spoken side included.
 
 `tests/test_translations.py` holds the rest to account. It fails when the two
 English files differ, and when a translation is wrong rather than behind: a
@@ -181,23 +182,22 @@ key English no longer has, or a placeholder English does not fill in.
 ### Adding a language
 
 A new language comes in two parts, and the first is useful on its own.
-Announce it with the *New language* issue first, so nobody translates the same
-thing twice.
 
-**1. What Home Assistant shows.** Copy `translations/en.json` to
-`translations/<code>.json`, where `<code>` is the code Home Assistant uses for
-the language: `de`, `fr`, or with a region, `pt-BR`. Translate the values only.
-Keys stay as they are, and so does anything in braces, such as `{station}`:
-that is filled in when the text is shown. Anything you leave out is shown in
-English and listed in the status issue, so a partial translation is welcome
-and can be finished later, by you or someone else. `strings.json` is not
-touched, because it is the English source.
+**1. What Home Assistant shows.** This is translated on
+[Weblate](https://hosted.weblate.org/engage/ads-b-station/): add the language
+there and translate in the browser, without a pull request of your own. Weblate
+keeps the keys and anything in braces, such as `{station}`, as they are, and
+sends the result back as a pull request. Anything left untranslated is shown in
+English, so a partial translation is welcome and can be finished later, by you
+or someone else.
 
 **2. What the station says out loud, and what it understands.** These belong
 together: an answer nobody can ask for is no use, and neither is a question
 that is answered in English. Both are keyed by the language alone, without a
 region, because that is all Home Assistant's language is matched on here: a
-`pt` table answers `pt-BR` and `pt-PT` alike.
+`pt` table answers `pt-BR` and `pt-PT` alike. This part comes by pull request;
+announce it with the *New language* issue first, so nobody translates the same
+thing twice.
 
 - In `speech.py`, add a `<code>` entry to `PHRASES` and to `SECTORS` with the
   keys of the `en` entry; a phrase you leave out is said in English. Add one

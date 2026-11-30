@@ -7,9 +7,6 @@ it. What this is for is making the lag visible: a table per language, and
 the texts each one is missing, with the English to translate from.
 
     python scripts/translation_status.py
-
-The Translation status issue is this output, rewritten on every push to the
-default branch, and a pull request shows it in the summary of its run.
 """
 
 from __future__ import annotations
