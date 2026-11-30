@@ -11,7 +11,9 @@ write Dutch, put your English text in the Dutch page as well and say so in the
 pull request; it is translated before the merge.
 
 Contributions are welcome. An issue first is appreciated for anything larger
-than a fix, so nobody writes the same thing twice.
+than a fix, so nobody writes the same thing twice. Everyone taking part, in
+issues, Discussions or on Weblate, follows the
+[code of conduct](.github/CODE_OF_CONDUCT.md).
 
 ## Getting set up
 
