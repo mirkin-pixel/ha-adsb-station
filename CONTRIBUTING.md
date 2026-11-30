@@ -268,6 +268,14 @@ attaches a zip of the integration to the release, with its SHA-256 beside it.
 A release whose checks fail gets no zip, so the Marketplace cannot install it:
 fix the cause, then publish a new release.
 
+The release notes start from the draft that Release Drafter keeps up to date
+after every merge. Its list of changes is sorted by label: give a pull request
+`enhancement` for something new and `bug` for a fix; translation, documentation
+and dependency changes are labelled by themselves, and a release pull request
+gets `release`, which leaves it out. Before publishing, write the story of the
+release at the top of the draft, thank whoever reported, contributed or
+translated, and set the tag to the version in `manifest.json`.
+
 Before each release, read what the next Home Assistant changes for custom
 integrations: the developer blog at developers.home-assistant.io lists it a
 week ahead, with the beta. Anything that applies is fixed in the release, or
