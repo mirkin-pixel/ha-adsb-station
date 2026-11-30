@@ -275,8 +275,9 @@ after every merge. Its list of changes is sorted by label: give a pull request
 `enhancement` for something new and `bug` for a fix, and a release pull request
 `release`, which leaves it out. Pull requests from Weblate and Dependabot are
 labelled by themselves; anything else is listed under Other changes. Before publishing, write the story of the
-release at the top of the draft, thank whoever reported, contributed or
-translated, and set the tag to the version in `manifest.json`.
+release at the top of the draft, thank whoever reported or contributed, and set
+the tag to the version in `manifest.json`. The translators on Weblate are named
+in the draft by themselves, by `scripts/thank_translators.py`.
 
 Before each release, read what the next Home Assistant changes for custom
 integrations: the developer blog at developers.home-assistant.io lists it a

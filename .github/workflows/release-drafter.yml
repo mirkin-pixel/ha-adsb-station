@@ -17,5 +17,18 @@ jobs:
       pull-requests: read
     steps:
       - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
+        id: draft
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Weblate's pull requests reach main as its bot; the translators are
+      # named in their commits, so they are added to the draft from there.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Name the translators
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RELEASE: ${{ steps.draft.outputs.id }}
+        run: python3 scripts/thank_translators.py "$RELEASE"
