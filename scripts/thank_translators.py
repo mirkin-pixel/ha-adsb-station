@@ -1,7 +1,7 @@
 """Name the translators of the next release in its draft.
 
-Weblate's pull requests are squashed into one commit by its bot, so the
-translators are only in the commits of those pull requests. This finds the
+Weblate squashes its changes into one commit of its own, so the translators
+are only in the Co-authored-by lines of the commits in its pull requests. This finds the
 ones merged since the last release and writes their names into the thanks
 line of the draft that Release Drafter just made.
 
@@ -12,12 +12,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
 WEBLATE = "https://hosted.weblate.org/engage/ads-b-station/"
 PLACEHOLDER = f"the translators on [Weblate]({WEBLATE})."
 NOT_A_PERSON = {"Hosted Weblate", "Anonymous"}
+CO_AUTHOR = re.compile(r"^Co-authored-by: (.+?) <", re.MULTILINE)
 
 
 def _gh(*args: str) -> str:
@@ -48,9 +50,12 @@ def translators(since: str, owner: str) -> list[str]:
             f"repos/{{owner}}/{{repo}}/pulls/{pull['number']}/commits",
             "--paginate",
             "--jq",
-            ".[].commit.author.name",
+            ".[].commit | [.author.name, .message]",
         )
-        names.update(name for name in commits.splitlines() if name)
+        for line in commits.splitlines():
+            author, message = json.loads(line)
+            names.add(author)
+            names.update(CO_AUTHOR.findall(message))
     return sorted(names - NOT_A_PERSON - {owner})
 
 
