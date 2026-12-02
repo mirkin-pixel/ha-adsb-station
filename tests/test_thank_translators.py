@@ -21,6 +21,11 @@ def _script() -> ModuleType:
     return module
 
 
+def _commits(*commits: tuple[str, str]) -> str:
+    """Return commits as the GitHub CLI prints them, one a line."""
+    return "".join(f"{json.dumps(commit)}\n" for commit in commits)
+
+
 def test_the_names_are_written_as_a_list() -> None:
     """Test that one, two and three names read the way English lists them."""
     script = _script()
@@ -36,8 +41,19 @@ def test_only_people_other_than_the_owner_are_thanked(
     script = _script()
     answers = {
         "pr": json.dumps([{"number": 1}, {"number": 2}]),
-        "pulls/1/": "Daniel Nylander\nHosted Weblate\nmirkin-pixel\n",
-        "pulls/2/": "Anonymous\nDaniel Nylander\nAnn\n",
+        "pulls/1/": _commits(
+            ("Hosted Weblate", "Co-authored-by: Daniel Nylander <d@weblate>"),
+            ("mirkin-pixel", "Fix a typo"),
+        ),
+        "pulls/2/": _commits(
+            ("Ann", "Translate"),
+            (
+                "Hosted Weblate",
+                "chore(l10n): update\n\n"
+                "Co-authored-by: Anonymous <a@weblate>\n"
+                "Co-authored-by: Lajos Gáspár <l@weblate>",
+            ),
+        ),
     }
 
     def gh(*args: str) -> str:
@@ -49,4 +65,5 @@ def test_only_people_other_than_the_owner_are_thanked(
     assert script.translators("2026-11-21", "mirkin-pixel") == [
         "Ann",
         "Daniel Nylander",
+        "Lajos Gáspár",
     ]
