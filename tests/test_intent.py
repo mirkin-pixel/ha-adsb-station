@@ -322,7 +322,8 @@ async def test_the_sentences_match_their_intents() -> None:
     )
 
     languages = sorted(item.name for item in directory.iterdir() if item.is_dir())
-    assert languages == sorted(PHRASES)
+    # Every language Assist understands can answer in its own words
+    assert set(languages) <= set(PHRASES)
 
     for language in languages:
         sentences = (directory / language / SENTENCES_FILE).read_text("utf-8")

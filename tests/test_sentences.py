@@ -34,7 +34,6 @@ from custom_components.adsb_station.sentences import (
     SENTENCES_DIRECTORY,
     SENTENCES_FILE,
 )
-from custom_components.adsb_station.speech import PHRASES
 
 SENTENCES = (
     Path(__file__).parent.parent
@@ -42,6 +41,8 @@ SENTENCES = (
     / "adsb_station"
     / SENTENCES_DIRECTORY
 )
+# Answers can be translated on Weblate before Assist learns the questions.
+LANGUAGES = sorted(item.name for item in SENTENCES.iterdir() if item.is_dir())
 
 # What somebody would actually say, rather than the sentences written down.
 # Each of these is a phrasing the file has to cover, and between them they
@@ -122,7 +123,7 @@ def _intents(language: str) -> Intents:
     return Intents.from_dict(payload)
 
 
-@pytest.mark.parametrize("language", sorted(PHRASES))
+@pytest.mark.parametrize("language", LANGUAGES)
 def test_the_files_parse(language: str) -> None:
     """Test that the sentences are sentences, and name the intents we have."""
     intents = _intents(language)
@@ -133,7 +134,7 @@ def test_the_files_parse(language: str) -> None:
     }
 
 
-@pytest.mark.parametrize("language", sorted(PHRASES))
+@pytest.mark.parametrize("language", LANGUAGES)
 def test_what_somebody_would_say(language: str) -> None:
     """Test that each phrasing reaches the intent it is meant for."""
     intents = _intents(language)
@@ -146,7 +147,7 @@ def test_what_somebody_would_say(language: str) -> None:
             assert result.entities["kind"].value == kind, spoken
 
 
-@pytest.mark.parametrize("language", sorted(PHRASES))
+@pytest.mark.parametrize("language", LANGUAGES)
 def test_every_kind_it_can_send_is_one_we_know(language: str) -> None:
     """Test that the list cannot send a word the handler has no answer for."""
     intents = _intents(language)
