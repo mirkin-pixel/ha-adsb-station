@@ -53,8 +53,13 @@ def sources(integration: Path = INTEGRATION) -> dict[str, dict[str, dict[str, st
     }
     # strings.json is the English source; en.json is held to it by the tests.
     files[DEFAULT_LANGUAGE] = _read(integration / "strings.json")
+    card = {
+        path.stem: _read(path)
+        for path in sorted((integration / "frontend" / "translations").glob("*.json"))
+    }
     return {
         "Texts in Home Assistant": files,
+        "Dashboard card": card,
         "Spoken answers": dict(PHRASES),
         "Compass directions": dict(SECTORS),
     }

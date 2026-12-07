@@ -36,6 +36,7 @@ from custom_components.adsb_station.speech import (
 
 INTEGRATION = Path(__file__).parent.parent / "custom_components" / "adsb_station"
 TRANSLATIONS = INTEGRATION / "translations"
+CARD = INTEGRATION / "frontend" / "translations"
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -100,6 +101,21 @@ def test_every_spoken_language_fits_english(path: Path) -> None:
     assert set(table) <= set(english), path.name
     for part, texts in table.items():
         _fits(english[part], texts, f"{path.name} {part}")
+
+
+@pytest.mark.parametrize(
+    "path", sorted(CARD.glob("*.json")), ids=lambda path: path.stem
+)
+def test_every_card_language_fits_english(path: Path) -> None:
+    """Test that the card's words have only English's keys and placeholders."""
+    _fits(_load(CARD / "en.json"), _load(path), f"card {path.name}")
+
+
+def test_the_card_speaks_english_in_full() -> None:
+    """Test that the card's English is whole, since every gap falls back on it."""
+    english = _load(CARD / "en.json")
+    assert english
+    assert all(isinstance(text, str) and text.strip() for text in english.values())
 
 
 def test_a_spoken_language_without_numbers_answers_in_english(

@@ -49,7 +49,7 @@ Je hebt Home Assistant 2025.7 of nieuwer nodig, en een decoder die een `aircraft
 
 ## Vertalen
 
-Spreekt de integratie jouw taal nog niet? Je kunt helpen: de namen van de entiteiten, de configuratie en de antwoorden die hij hardop geeft zijn allemaal te vertalen, en de kaart hieronder laat zien hoe ver elke taal is.
+Spreekt de integratie jouw taal nog niet? Je kunt helpen: de namen van de entiteiten, de configuratie, de dashboardkaarten en de antwoorden die hij hardop geeft zijn allemaal te vertalen, en de kaart hieronder laat zien hoe ver elke taal is.
 
 Vertalen doe je op [Weblate](https://hosted.weblate.org/engage/ads-b-station/), gewoon in je browser, en je hoeft er niet voor te kunnen programmeren. Je logt in met een e-mailadres, of met een account dat je al hebt, zoals GitHub, GitLab of Google. Een halve vertaling helpt ook: wat ontbreekt blijft Engels tot iemand het invult. De vragen die Assist begrijpt komen via een pull request; het issue [New language](https://github.com/mirkin-pixel/ha-adsb-station/issues/new?template=new_language.yml) legt uit wat daarbij komt kijken.
 

@@ -10,6 +10,9 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const source = readFileSync(process.argv[2], "utf8");
+// The card's words, as the integration serves them.
+const translations = new URL("../../custom_components/adsb_station/frontend/translations/", import.meta.url);
+const cardWords = (language) => JSON.parse(readFileSync(new URL(`${language}.json`, translations), "utf8"));
 
 function browser() {
   // As a tab someone has open: jsdom reports itself hidden unless told otherwise.
@@ -17,7 +20,9 @@ function browser() {
     runScripts: "outside-only",
     pretendToBeVisual: true,
   });
-  dom.window.eval(source);
+  // Its words loaded ahead, so a test sees the card at once; one test watches them load.
+  dom.window.eval(`${source}
+TEXTS.en = ${JSON.stringify(cardWords("en"))}; TEXTS.nl = ${JSON.stringify(cardWords("nl"))};`);
   return dom.window;
 }
 
@@ -274,6 +279,38 @@ const settle = async () => {
 };
 
 const tests = {
+  async "speaks the language of the user, with English for what is not translated yet"() {
+    const w = browser();
+    const asked = [];
+    const pending = [];
+    w.fetch = (url) => {
+      asked.push(url);
+      const body = { "/adsb_station/translations/pt.json": { overhead: "Por cima agora" } }[url];
+      return url.endsWith("/en.json")
+        ? Promise.resolve({ ok: true, json: () => Promise.resolve(cardWords("en")) })
+        : new Promise((resolve) =>
+            pending.push(() => resolve({ ok: Boolean(body), json: () => Promise.resolve(body) })),
+          );
+    };
+    const hass = hassWith({ overhead: overheadState(KLM), language: "pt-BR" });
+    const card = render(w, hass);
+    // English, while Portuguese is on its way.
+    assert.match(card.shadowRoot.textContent, /Overhead now/);
+    await settle();
+    pending.forEach((answer) => answer());
+    await settle();
+    assert.deepEqual(asked, [
+      "/adsb_station/translations/en.json",
+      "/adsb_station/translations/pt-BR.json",
+      "/adsb_station/translations/pt.json",
+    ]);
+    assert.match(card.shadowRoot.textContent, /Por cima agora/);
+    // What Portuguese lacks, in English.
+    assert.match(card.shadowRoot.textContent, /468 received/);
+    card.hass = { ...hass };
+    assert.equal(asked.length, 3, "asked once");
+  },
+
   "lists what came over today, newest first"() {
     const w = browser();
     const passages = [
