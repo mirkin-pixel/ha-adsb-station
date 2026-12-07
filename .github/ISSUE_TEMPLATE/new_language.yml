@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you. The entity, config and service texts and the spoken answers are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in the browser, and need no issue. This form is for the questions Assist understands, which come by pull request.
+        Thank you. The entity, config and service texts, the dashboard cards and the spoken answers are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), in the browser, and need no issue. This form is for the questions Assist understands, which come by pull request.
 
         The page texts under `docs/` are deliberately not on this list. They are fifteen pages per language and are kept in English and Dutch only.
 

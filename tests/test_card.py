@@ -12,6 +12,8 @@ from homeassistant.core import HomeAssistant
 
 from custom_components.adsb_station.card import (
     CARD_FILE,
+    CARD_TRANSLATIONS,
+    CARD_TRANSLATIONS_URL,
     CARD_URL,
     async_register_card,
 )
@@ -29,7 +31,12 @@ async def test_the_card_is_served_and_loaded(hass: HomeAssistant) -> None:
     await async_register_card(hass)
 
     hass.http.async_register_static_paths.assert_awaited_once_with(
-        [StaticPathConfig(CARD_URL, str(CARD_FILE), cache_headers=True)]
+        [
+            StaticPathConfig(CARD_URL, str(CARD_FILE), cache_headers=True),
+            StaticPathConfig(
+                CARD_TRANSLATIONS_URL, str(CARD_TRANSLATIONS), cache_headers=False
+            ),
+        ]
     )
     # The version on the end, so an update is not answered from a cache.
     version = json.loads(MANIFEST.read_text(encoding="utf-8"))["version"]
@@ -51,6 +58,7 @@ async def test_no_card_without_a_frontend(hass: HomeAssistant) -> None:
 def test_the_card_ships_inside_the_integration() -> None:
     """Test that the file is where the zip HACS installs is built from."""
     assert CARD_FILE.is_file()
+    assert (CARD_TRANSLATIONS / "en.json").is_file()
     assert CARD_FILE.parent.parent.name == "adsb_station"
     # The element it defines, which is what a dashboard asks for by name.
     assert 'const CARD = "adsb-station-card"' in CARD_FILE.read_text(encoding="utf-8")

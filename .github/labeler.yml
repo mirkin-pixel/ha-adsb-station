@@ -6,6 +6,7 @@ translation:
           - custom_components/adsb_station/translations/**
           - custom_components/adsb_station/sentences/**
           - custom_components/adsb_station/answers/**
+          - custom_components/adsb_station/frontend/translations/**
 
 documentation:
   - changed-files:

@@ -115,7 +115,7 @@ Linux, so the same `pytest` runs in both places.
 | `geo_location.py` | The aircraft on the map, one entity each while in range |
 | `services.py`, `watchlist.py` | The actions, and editing the watchlist from them and from the text boxes |
 | `intent.py`, `speech.py`, `answers/` | The spoken questions, and the words of their answers |
-| `card.py`, `websocket.py`, `trails.py` | Serving the dashboard card, the sky it subscribes to, and the trails behind the aircraft |
+| `card.py`, `websocket.py`, `trails.py`, `frontend/` | Serving the dashboard card and its words, the sky it subscribes to, and the trails behind the aircraft |
 | `diagnostics.py` | The diagnostics download |
 | `config_flow.py` | Setting a station up, reconfiguring it, and its options |
 | `const.py` | Constants, and the table of feeder kinds |
@@ -166,14 +166,16 @@ the secrets `BOT_APP_ID` and `BOT_PRIVATE_KEY`.
 text lives in `custom_components/adsb_station/strings.json`, and is mirrored
 into `translations/en.json`; the two are identical, so a change to one belongs
 in the other. Entity names come from `translation_key`, never from a hard-coded
-`name`. A spoken answer goes in `answers/en.json`.
+`name`. A spoken answer goes in `answers/en.json`, and a word on the dashboard
+card in `frontend/translations/en.json`.
 
 That is all a contribution has to do. **Only the English files are edited by
 hand; Weblate owns every other language, Dutch included.** A pull request that
-changes `translations/<code>.json` or `answers/<code>.json` for another language
+changes `translations/<code>.json`, `answers/<code>.json` or
+`frontend/translations/<code>.json` for another language
 runs into Weblate's own changes to the same file. Every other language may lag
 behind: Home Assistant shows the English text for anything a translation lacks,
-and the spoken answers fall back to English phrase by phrase. The translations
+and the spoken answers and the card fall back to English text by text. The translations
 are made on [Weblate](https://hosted.weblate.org/engage/ads-b-station/), which
 picks up a new English text from `main` and sends the translations back as a
 pull request; merge that one before a release, so the release has them.
@@ -190,8 +192,9 @@ A new language comes in two parts, and the first is useful on its own.
 
 **1. What Home Assistant shows, and what the station says out loud.** Both
 are translated on [Weblate](https://hosted.weblate.org/engage/ads-b-station/),
-in two components: *integration* for `translations/<code>.json`, and *answers*
-for `answers/<code>.json`, the spoken answers. Add the language there and
+in three components: *integration* for `translations/<code>.json`, *answers*
+for `answers/<code>.json`, the spoken answers, and *card* for
+`frontend/translations/<code>.json`, the dashboard card. Add the language there and
 translate in the browser, without a pull request of your own. Weblate keeps the
 keys and anything in braces, such as `{station}`, as they are, and sends the
 result back as a pull request. Anything left untranslated is shown or said in
