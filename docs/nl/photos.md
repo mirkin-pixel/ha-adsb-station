@@ -2,7 +2,7 @@
 
 Ook dit hoort je antenne niet. Een vliegtuig zendt een adres uit, `484506`, en een database op de grond weet welk toestel dat adres heeft en hoe het eruitziet. **Foto's van vliegtuigen opzoeken** onder **Configureren** vraagt het die database, en net als [routes](routes.md) staat het uit tot je het aanzet.
 
-De bron is **Planespotters.net**, dat van de meeste toestellen die vliegen een foto heeft. Er wordt gevraagd op het ICAO-adres dat elk vliegtuig uitzendt, dus het werkt of je decoder nu een vliegtuigdatabase heeft of niet, en dat adres is het enige wat er verstuurd wordt.
+De bron is **Planespotters.net**, dat van de meeste toestellen die vliegen een foto heeft. Er wordt gevraagd op het ICAO-adres dat elk vliegtuig uitzendt, dus het werkt of je decoder nu een vliegtuigdatabase heeft of niet. Kent je decoder de registratie, dan gaat die ook mee: Planespotters koppelt sommige foto's aan de registratie en niet aan het adres, en zou anders antwoorden dat er geen is. Het adres en de registratie zijn het enige wat er verstuurd wordt.
 
 Alleen de vliegtuigen binnen je straal "dichtbij" worden opgezocht, die op het punt staan [over te komen](automations.md), een vliegtuig dat je op de kaart of het passagebord aantikt, en die op je [watchlist](watchlist.md) waar ze ook zijn: een toestel dat een regel op die lijst waard is, is het toestel waarvan je de foto wilt als het op veertig kilometer opduikt. Elk vliegtuig is een eigen verzoek, dus per poll worden er hooguit drie nieuwe opgezocht, en antwoorden worden een dag bewaard, wat het maximum is dat Planespotters toestaat. Een vliegtuig onder een PIA-adres wordt nooit opgezocht, want dat adres wordt uitgeleend en weer ingenomen, en de foto zou dan van het toestel zijn dat het als laatste had.
 

@@ -246,7 +246,9 @@ async def test_the_warning_says_where_it_flies_and_shows_it(
         asked.extend(flight.callsign for flight in flights)
         return {"KLM123": FlightRoute(origin=gothenburg, destination=schiphol)}
 
-    async def photos(self: Any, hex_codes: Any) -> dict[str, Any]:
+    async def photos(
+        self: Any, hex_codes: Any, registrations: Any = None
+    ) -> dict[str, Any]:
         return {"484123": AircraftPhoto(src="s", link="l", photographer="p")}
 
     set_responses(aioclient_mock, aircraft=poll(flying()))
