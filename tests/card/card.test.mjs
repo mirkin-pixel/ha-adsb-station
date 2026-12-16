@@ -413,7 +413,10 @@ const tests = {
     assert.ok(dialog().open);
     assert.equal(
       JSON.stringify(asked),
-      JSON.stringify([{ type: "adsb_station/look_up_photo", device_id: DEVICE, hex: "484506" }]),
+      // With the registration: Planespotters links some photos to it, not the address.
+      JSON.stringify([
+        { type: "adsb_station/look_up_photo", device_id: DEVICE, hex: "484506", registration: "PH-BXA" },
+      ]),
     );
     const shown = dialog().textContent;
     for (const part of ["KLM1234 · KLM", "B738 · PH-BXA · 484506", "AMS → LHR", "2 min", "Closest", "-3.2 dBFS"]) {
