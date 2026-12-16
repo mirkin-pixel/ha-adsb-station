@@ -268,6 +268,79 @@ async def test_an_airframe_without_a_photo_is_not_asked_about_again(
     assert aioclient_mock.call_count == 1
 
 
+async def test_the_registration_goes_along(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """Test that a photo linked to the registration, not the address, is found.
+
+    Planespotters answers nothing for PH-KFW by its address alone, and its
+    photo when the registration goes along.
+    """
+    aioclient_mock.get(
+        photo_url(NEARBY_HEX), params={"reg": "PH-KFW"}, json=PLANESPOTTERS_ANSWER
+    )
+
+    photos = await build_lookup(hass).async_resolve(
+        [NEARBY_HEX], {NEARBY_HEX: " ph-kfw "}
+    )
+
+    assert photos == {NEARBY_HEX: PHOTO}
+    assert aioclient_mock.mock_calls[0][1].query == {"reg": "PH-KFW"}
+
+
+@pytest.mark.parametrize("registration", [None, "", "PH KFW", "X", "<script>"])
+async def test_only_a_registration_is_sent_along(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, registration: Any
+) -> None:
+    """Test that something that cannot be a registration is not sent."""
+    aioclient_mock.get(photo_url(NEARBY_HEX), json=PLANESPOTTERS_ANSWER)
+
+    await build_lookup(hass).async_resolve([NEARBY_HEX], {NEARBY_HEX: registration})
+
+    assert not aioclient_mock.mock_calls[0][1].query
+
+
+async def test_no_photo_is_asked_again_once_the_registration_is_known(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """Test that "no photo" by the address alone does not hold for a day.
+
+    A decoder can learn the registration after the first poll.
+    """
+    aioclient_mock.get(photo_url(NEARBY_HEX), json=NO_PHOTO)
+    lookup = build_lookup(hass)
+    assert await lookup.async_resolve([NEARBY_HEX]) == {}
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(
+        photo_url(NEARBY_HEX), params={"reg": "PH-KFW"}, json=PLANESPOTTERS_ANSWER
+    )
+    registrations = {NEARBY_HEX: "PH-KFW"}
+    assert await lookup.async_resolve([NEARBY_HEX], registrations) == {
+        NEARBY_HEX: PHOTO
+    }
+    # And then remembered like any other answer.
+    assert await lookup.async_resolve([NEARBY_HEX], registrations) == {
+        NEARBY_HEX: PHOTO
+    }
+    assert aioclient_mock.call_count == 1
+
+
+async def test_no_photo_with_the_registration_is_remembered(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """Test that "no photo" asked with the registration is not asked again."""
+    aioclient_mock.get(photo_url(NEARBY_HEX), params={"reg": "PH-KFW"}, json=NO_PHOTO)
+    lookup = build_lookup(hass)
+    registrations = {NEARBY_HEX: "PH-KFW"}
+
+    assert await lookup.async_resolve([NEARBY_HEX], registrations) == {}
+    assert await lookup.async_resolve([NEARBY_HEX], registrations) == {}
+    # Nor without it: the registration was the better question.
+    assert await lookup.async_resolve([NEARBY_HEX]) == {}
+    assert aioclient_mock.call_count == 1
+
+
 async def test_the_cache_does_not_grow_without_bound(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
@@ -461,6 +534,36 @@ async def test_the_passage_board_asks_for_a_photo(
     assert (await client.receive_json())["result"] == {"status": "none"}
 
 
+async def test_the_passage_board_sends_the_registration_along(
+    hass: HomeAssistant,
+    hass_ws_client: WebSocketGenerator,
+    photo_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """Test that a tapped passage is asked about with its registration."""
+    set_responses(aioclient_mock)
+    aioclient_mock.get(photo_url(NEARBY_HEX), json=NO_PHOTO)
+    aioclient_mock.get(
+        photo_url("484124"), params={"reg": "PH-KFW"}, json=PLANESPOTTERS_ANSWER
+    )
+    assert await setup_integration(hass, photo_entry)
+    client = await hass_ws_client(hass)
+    device = _station_device(hass, photo_entry)
+
+    await client.send_json_auto_id(
+        {
+            "type": LOOK_UP_PHOTO,
+            "device_id": device,
+            "hex": "484124",
+            "registration": "PH-KFW",
+        }
+    )
+    assert (await client.receive_json())["result"] == {
+        "status": "found",
+        **photo_attributes(PHOTO),
+    }
+
+
 async def test_the_passage_board_gets_no_photo_when_they_are_off(
     hass: HomeAssistant,
     hass_ws_client: WebSocketGenerator,
@@ -507,7 +610,9 @@ async def test_routes_and_photos_are_asked_for_at_once(
         met.append(True)
         return {}
 
-    async def photos(self: Any, hex_codes: Any) -> dict[str, Any]:
+    async def photos(
+        self: Any, hex_codes: Any, registrations: Any = None
+    ) -> dict[str, Any]:
         photo_asked.set()
         return {}
 
