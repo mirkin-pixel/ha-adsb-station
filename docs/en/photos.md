@@ -2,7 +2,7 @@
 
 Your antenna does not hear this either. An aircraft broadcasts an address, `484506`, and a database on the ground knows which airframe has it and what that airframe looks like. **Look up aircraft photos** under **Configure** asks that database, and like [routes](routes.md) it is off until you switch it on.
 
-The source is **Planespotters.net**, which keeps a photo of most airframes that fly. It is asked by the ICAO address every aircraft broadcasts, so it works whether or not your decoder has an aircraft database, and that address is all it is sent.
+The source is **Planespotters.net**, which keeps a photo of most airframes that fly. It is asked by the ICAO address every aircraft broadcasts, so it works whether or not your decoder has an aircraft database. When your decoder knows the registration, that goes along too: Planespotters links some photos to the registration and not to the address, and would otherwise answer that there is none. The address and the registration are all it is sent.
 
 Only the aircraft inside your nearby radius are looked up, those about to [come over](automations.md), an aircraft you tap on the card or the passage board, and the ones on your [watchlist](watchlist.md) wherever they are: an aircraft worth a line on that list is the one whose photo you want when it turns up forty kilometres out. Each aircraft is a request of its own, so no more than three new ones are looked up per poll, and answers are kept for a day, which is as long as Planespotters allows. An aircraft flying under a PIA address is never looked up, because that address is lent out and taken back, and its photo would be of whichever airframe last had it.
 
