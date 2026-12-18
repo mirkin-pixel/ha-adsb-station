@@ -36,7 +36,7 @@ version-resolver:
   default: patch
 
 template: |
-  Clear skies! ✈️ Every ⭐ on [GitHub](https://github.com/mirkin-pixel/ha-adsb-station) puts ADS-B Station on another spotter's radar. [Sponsoring](https://github.com/sponsors/mirkin-pixel) keeps new features coming, and on [Weblate](https://hosted.weblate.org/engage/ads-b-station/) you can bring it to your own language.
+  Clear skies! ✈️ Every ⭐ on [GitHub](https://github.com/mirkin-pixel/ha-adsb-station) puts ADS-B Station on another spotter's radar, and [sponsoring](https://github.com/sponsors/mirkin-pixel) keeps the station on the air.
 
   The story of this release goes here.
 
