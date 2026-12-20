@@ -14,6 +14,8 @@
   <img src="docs/images/card-light.gif" alt="The station card on a map: aircraft around a made-up station between Schiphol and Utrecht move along their trails in the colour of their height; a Transavia is tapped and shows its route from Faro to Amsterdam, its height, speed and distance, and that it passes 2.1 km away in two minutes" width="640">
 </picture>
 
+**Try it first:** [the card in your browser](https://mirkin-pixel.github.io/ha-adsb-station/playground/), with an invented sky. Nothing to install.
+
 ADS-B Station reads the ADS-B receiver you run yourself, on your own network, and keeps working when the internet is down. It does not matter which network you feed, or whether you feed one at all.
 
 ## What you get
