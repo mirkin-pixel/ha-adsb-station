@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ADS-B Station card</title>
+    <link rel="icon" href="../custom_components/adsb_station/brand/icon.png" />
+    <style>
+      /* Home Assistant's default theme, as far as this page needs it. */
+      :root {
+        --primary-color: #03a9f4;
+        --rgb-primary-color: 3, 169, 244;
+        --font: Roboto, Noto, "Segoe UI", system-ui, sans-serif;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --primary-background-color: #fafafa;
+        --card-background-color: #ffffff;
+        --secondary-background-color: #e5e5e5;
+        --primary-text-color: #212121;
+        --secondary-text-color: #727272;
+        --divider-color: rgba(0, 0, 0, 0.12);
+        --input-fill-color: #f5f5f5;
+        --input-line-color: rgba(0, 0, 0, 0.42);
+        --code-background-color: #f5f5f5;
+        --switch-off-track: #9e9e9e;
+        --switch-off-knob: #fafafa;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary-background-color: #111111;
+        --card-background-color: #1c1c1c;
+        --secondary-background-color: #282828;
+        --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --divider-color: rgba(225, 225, 225, 0.12);
+        --input-fill-color: #2a2a2a;
+        --input-line-color: rgba(225, 225, 225, 0.42);
+        --code-background-color: #111111;
+        --switch-off-track: #6f6f6f;
+        --switch-off-knob: #bbbbbb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        font-size: 14px;
+        background: var(--primary-background-color);
+        color: var(--primary-text-color);
+      }
+      a {
+        color: var(--primary-color);
+      }
+
+      /* The top bar of a dashboard. */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px 0 16px;
+        background: var(--primary-background-color);
+        border-bottom: 1px solid var(--divider-color);
+      }
+      .toolbar img {
+        width: 24px;
+        height: 24px;
+      }
+      .toolbar .name {
+        font-size: 20px;
+        font-weight: 400;
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .icon-button {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--secondary-text-color);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font: inherit;
+        text-decoration: none;
+      }
+      .icon-button:hover {
+        background: rgba(127, 127, 127, 0.12);
+      }
+      .icon-button svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+      }
+      .toolbar select {
+        font: inherit;
+        color: var(--primary-text-color);
+        background: transparent;
+        border: 0;
+        padding: 6px 4px;
+        cursor: pointer;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr) 392px;
+        gap: 16px;
+        padding: 16px;
+        align-items: start;
+      }
+      @media (max-width: 1200px) {
+        .layout {
+          grid-template-columns: 340px minmax(0, 1fr);
+        }
+        .phone-column {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .card {
+        background: var(--card-background-color);
+        border: 1px solid var(--divider-color);
+        border-radius: 12px;
+      }
+      .card-header {
+        font-size: 20px;
+        padding: 16px 16px 4px;
+      }
+      .card-content {
+        padding: 8px 16px 16px;
+      }
+      .intro {
+        color: var(--secondary-text-color);
+        line-height: 1.5;
+        margin: 0 0 8px;
+      }
+
+      /* A field as Home Assistant's editors draw one: filled, label on top. */
+      .field {
+        position: relative;
+        margin: 12px 0 0;
+        background: var(--input-fill-color);
+        border-radius: 4px 4px 0 0;
+        border-bottom: 1px solid var(--input-line-color);
+      }
+      .field:focus-within {
+        border-bottom: 2px solid var(--primary-color);
+      }
+      .field label {
+        position: absolute;
+        left: 16px;
+        top: 8px;
+        font-size: 12px;
+        color: var(--secondary-text-color);
+        pointer-events: none;
+      }
+      .field:focus-within label {
+        color: var(--primary-color);
+      }
+      .field select {
+        appearance: none;
+        width: 100%;
+        font: inherit;
+        font-size: 16px;
+        color: var(--primary-text-color);
+        background: transparent;
+        border: 0;
+        outline: 0;
+        padding: 26px 40px 8px 16px;
+        cursor: pointer;
+      }
+      .field::after {
+        content: "";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        border: 5px solid transparent;
+        border-top-color: var(--secondary-text-color);
+        transform: translateY(-2px);
+        pointer-events: none;
+      }
+      .field select option {
+        color: #212121;
+        background: #fff;
+      }
+
+      /* A row with a switch, as in the card editor. */
+      .switch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        margin-top: 4px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .switch {
+        position: relative;
+        width: 36px;
+        height: 14px;
+        flex: none;
+      }
+      .switch input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      .switch .track {
+        position: absolute;
+        inset: 0;
+        border-radius: 7px;
+        background: var(--switch-off-track);
+        opacity: 0.6;
+      }
+      .switch .knob {
+        position: absolute;
+        top: -3px;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--switch-off-knob);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        transition: transform 0.15s;
+      }
+      .switch input:checked ~ .track {
+        background: var(--primary-color);
+        opacity: 0.5;
+      }
+      .switch input:checked ~ .knob {
+        background: var(--primary-color);
+        transform: translateX(16px);
+      }
+      .switch input:focus-visible ~ .knob {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      .section {
+        margin-top: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--secondary-text-color);
+      }
+      .code {
+        position: relative;
+        margin-top: 8px;
+        background: var(--code-background-color);
+        border-radius: 4px;
+        border: 1px solid var(--divider-color);
+      }
+      .code pre {
+        margin: 0;
+        padding: 12px 48px 12px 12px;
+        font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+      .code .icon-button {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+      }
+      .note {
+        margin-top: 16px;
+        color: var(--secondary-text-color);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .preview-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--secondary-text-color);
+        margin: 4px 0 8px;
+      }
+      #wide {
+        display: block;
+        width: 100%;
+        height: 760px;
+        border: 0;
+        background: transparent;
+      }
+      .phone {
+        width: min(392px, 100%);
+        height: 800px;
+        padding: 12px;
+        border-radius: 40px;
+        background: #000;
+        box-shadow: 0 0 0 1px var(--divider-color);
+      }
+      #narrow {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 28px;
+        background: var(--primary-background-color);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <img src="../custom_components/adsb_station/brand/icon.png" alt="" />
+      <div class="name" id="name"></div>
+      <select id="ui-lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="nl">Nederlands</option>
+      </select>
+      <button class="icon-button" id="theme-toggle" data-icon="mdiThemeLightDark"></button>
+      <a
+        class="icon-button"
+        id="github"
+        href="https://github.com/mirkin-pixel/ha-adsb-station"
+        data-icon="mdiGithub"
+      ></a>
+    </header>
+
+    <div class="layout">
+      <aside class="card">
+        <div class="card-header" id="editor-title"></div>
+        <div class="card-content">
+          <p class="intro" id="intro"></p>
+          <div id="fields"></div>
+          <div class="section" id="code-title"></div>
+          <div class="code">
+            <pre id="yaml"></pre>
+            <button class="icon-button" id="copy" data-icon="mdiContentCopy"></button>
+          </div>
+          <p class="note" id="note"></p>
+        </div>
+      </aside>
+
+      <section>
+        <div class="preview-title" id="h-dashboard"></div>
+        <iframe id="wide" title="Dashboard"></iframe>
+      </section>
+
+      <section class="phone-column">
+        <div class="preview-title" id="h-phone"></div>
+        <div class="phone"><iframe id="narrow" title="Phone"></iframe></div>
+      </section>
+    </div>
+
+    <script type="module">
+      import * as mdi from "https://unpkg.com/@mdi/js@7.4.47/mdi.js";
+
+      const TEXT = {
+        en: {
+          name: "ADS-B Station",
+          editor: "Card configuration",
+          intro:
+            "The same card your dashboard gets, fed with an invented sky. Change the options, tap an aircraft, and see it on a phone as well.",
+          card: "Card",
+          card_sky: "Sky",
+          card_table: "Table, aircraft now",
+          card_passages: "Table, passages today",
+          map: "Map",
+          map_radar: "Radar",
+          map_streets: "Streets (OpenStreetMap)",
+          map_none: "No map",
+          lang: "Language of the card",
+          units: "Units",
+          metric: "Metric",
+          imperial: "Imperial",
+          nautical: "Nautical",
+          palette: "Altitude colours",
+          default: "Default",
+          colorblind: "For colour blindness",
+          airports: "Show airports",
+          nearby: "Show aircraft nearby",
+          status: "Show the station's status",
+          dashboard: "Dashboard",
+          phone: "Phone",
+          code: "Code editor",
+          copy: "Copy",
+          copied: "Copied",
+          theme: "Light or dark",
+          github: "ADS-B Station on GitHub",
+          note: "The aircraft on this page do not exist, and nothing you do here leaves your browser. At home the sky comes from your own receiver, and aircraft get their photo from Planespotters.net; those stay off this page, as a photo may only be shown with its photographer named. The street map is OpenStreetMap's.",
+        },
+        nl: {
+          name: "ADS-B Station",
+          editor: "Kaartconfiguratie",
+          intro:
+            "Dezelfde kaart als op je dashboard, met een verzonnen lucht erin. Verander de opties, tik op een vliegtuig en bekijk hem ook op een telefoon.",
+          card: "Kaart",
+          card_sky: "Lucht",
+          card_table: "Tabel, vliegtuigen nu",
+          card_passages: "Tabel, passages van vandaag",
+          map: "Kaart",
+          map_radar: "Radar",
+          map_streets: "Straten (OpenStreetMap)",
+          map_none: "Geen kaart",
+          lang: "Taal van de kaart",
+          units: "Eenheden",
+          metric: "Metrisch",
+          imperial: "Imperiaal",
+          nautical: "Nautisch",
+          palette: "Kleuren voor hoogte",
+          default: "Standaard",
+          colorblind: "Voor kleurenblindheid",
+          airports: "Vliegvelden tonen",
+          nearby: "Vliegtuigen dichtbij tonen",
+          status: "Status van het station tonen",
+          dashboard: "Dashboard",
+          phone: "Telefoon",
+          code: "Code-editor",
+          copy: "Kopieer",
+          copied: "Gekopieerd",
+          theme: "Licht of donker",
+          github: "ADS-B Station op GitHub",
+          note: "De vliegtuigen op deze pagina bestaan niet, en wat je hier doet blijft in je browser. Thuis komt de lucht van je eigen ontvanger en krijgen vliegtuigen hun foto van Planespotters.net; die blijven hier weg, omdat een foto alleen met de naam van de fotograaf getoond mag worden. De stratenkaart is van OpenStreetMap.",
+        },
+      };
+
+      // A select: [option, label key or literal label]. A switch: no options.
+      const FIELDS = [
+        {
+          key: "card",
+          options: [
+            ["sky", "card_sky"],
+            ["table", "card_table"],
+            ["passages", "card_passages"],
+          ],
+        },
+        {
+          key: "map",
+          sky: true,
+          options: [
+            ["radar", "map_radar"],
+            ["map", "map_streets"],
+            ["none", "map_none"],
+          ],
+        },
+        {
+          key: "lang",
+          options: [
+            ["en", "English"],
+            ["nl", "Nederlands"],
+            ["pt", "Português"],
+            ["sv", "Svenska"],
+            ["hu", "Magyar"],
+          ],
+        },
+        {
+          key: "units",
+          options: [
+            ["metric", "metric"],
+            ["imperial", "imperial"],
+            ["nautical", "nautical"],
+          ],
+        },
+        {
+          key: "palette",
+          options: [
+            ["default", "default"],
+            ["colorblind", "colorblind"],
+          ],
+        },
+        { key: "airports", sky: true },
+        { key: "nearby", sky: true },
+        { key: "status", sky: true },
+      ];
+
+      const ui = (navigator.language || "en").startsWith("nl") ? "nl" : "en";
+      const dark = !window.matchMedia || window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const state = {
+        ui,
+        theme: dark ? "dark" : "light",
+        card: "sky",
+        map: "radar",
+        lang: ui,
+        units: "metric",
+        palette: "default",
+        airports: true,
+        nearby: true,
+        status: true,
+      };
+      const $ = (id) => document.getElementById(id);
+      const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${mdi[name]}"></path></svg>`;
+
+      // Only what differs from the card's own defaults, as you would write it.
+      function config() {
+        if (state.card !== "sky") {
+          const c = { type: "custom:adsb-station-table-card" };
+          if (state.card === "passages") c.list = "passages";
+          if (state.palette !== "default") c.palette = state.palette;
+          return c;
+        }
+        const c = { type: "custom:adsb-station-card" };
+        if (state.map !== "radar") c.map = state.map;
+        if (state.palette !== "default") c.palette = state.palette;
+        if (!state.airports) c.show_airports = false;
+        if (!state.nearby) c.show_nearby = false;
+        if (!state.status) c.show_status = false;
+        return c;
+      }
+
+      const yaml = (c) =>
+        Object.entries(c)
+          .map(([key, value]) => `${key}: ${value}`)
+          .join("\n");
+
+      function frameUrl() {
+        const params = new URLSearchParams({
+          config: JSON.stringify(config()),
+          lang: state.lang,
+          theme: state.theme,
+          units: state.units,
+        });
+        return `card.html?${params}`;
+      }
+
+      function field(spec, t) {
+        if (!spec.options) {
+          const row = document.createElement("label");
+          row.className = "switch-row";
+          row.innerHTML = `<span></span><span class="switch"><input type="checkbox" /><span class="track"></span><span class="knob"></span></span>`;
+          row.firstChild.textContent = t[spec.key];
+          const input = row.querySelector("input");
+          input.checked = state[spec.key];
+          input.addEventListener("change", () => {
+            state[spec.key] = input.checked;
+            update();
+          });
+          return row;
+        }
+        const box = document.createElement("div");
+        box.className = "field";
+        const label = document.createElement("label");
+        label.textContent = t[spec.key];
+        const select = document.createElement("select");
+        label.htmlFor = select.id = `field-${spec.key}`;
+        for (const [value, text] of spec.options) {
+          select.append(new Option(t[text] || text, value, false, state[spec.key] === value));
+        }
+        select.addEventListener("change", () => {
+          state[spec.key] = select.value;
+          update();
+        });
+        box.append(label, select);
+        return box;
+      }
+
+      function renderEditor() {
+        const t = TEXT[state.ui];
+        $("fields").replaceChildren(
+          ...FIELDS.filter((spec) => state.card === "sky" || !spec.sky).map((spec) => field(spec, t)),
+        );
+      }
+
+      function renderText() {
+        const t = TEXT[state.ui];
+        document.documentElement.lang = state.ui;
+        $("name").textContent = t.name;
+        $("editor-title").textContent = t.editor;
+        $("intro").textContent = t.intro;
+        $("code-title").textContent = t.code;
+        $("note").textContent = t.note;
+        $("h-dashboard").textContent = t.dashboard;
+        $("h-phone").textContent = t.phone;
+        $("copy").title = t.copy;
+        $("theme-toggle").title = t.theme;
+        $("github").title = t.github;
+        $("ui-lang").value = state.ui;
+      }
+
+      // Rebuilds the cards: the frames start over with every change.
+      function update() {
+        document.documentElement.dataset.theme = state.theme;
+        renderEditor();
+        const url = frameUrl();
+        $("wide").src = url;
+        $("narrow").src = url;
+        $("yaml").textContent = yaml(config());
+      }
+
+      for (const button of document.querySelectorAll("[data-icon]")) button.innerHTML = icon(button.dataset.icon);
+
+      // The wide card grows and shrinks with what it shows; the phone scrolls.
+      window.addEventListener("message", (event) => {
+        if (event.source === $("wide").contentWindow && event.data && event.data.adsbHeight) {
+          $("wide").style.height = `${Math.max(320, event.data.adsbHeight)}px`;
+        }
+      });
+
+      $("ui-lang").addEventListener("change", (event) => {
+        state.ui = event.target.value;
+        renderText();
+        renderEditor();
+      });
+      $("theme-toggle").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        update();
+      });
+      $("copy").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("yaml").textContent);
+        $("copy").innerHTML = icon("mdiCheck");
+        $("copy").title = TEXT[state.ui].copied;
+        setTimeout(() => {
+          $("copy").innerHTML = icon("mdiContentCopy");
+          $("copy").title = TEXT[state.ui].copy;
+        }, 1500);
+      });
+
+      renderText();
+      update();
+    </script>
+  </body>
+</html>

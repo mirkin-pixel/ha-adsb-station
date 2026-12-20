@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ADS-B Station card</title>
+    <style>
+      :root {
+        --ha-space-1: 4px;
+        --ha-space-2: 8px;
+        --ha-space-3: 12px;
+        --ha-space-4: 16px;
+        --ha-font-size-xs: 10px;
+        --ha-font-size-s: 12px;
+        --ha-font-size-m: 14px;
+        --ha-font-size-l: 16px;
+        --ha-font-size-xl: 20px;
+        --ha-font-weight-normal: 400;
+        --ha-font-weight-medium: 500;
+        --ha-border-radius-sm: 4px;
+        --ha-border-radius-md: 8px;
+        --ha-border-radius-lg: 12px;
+        --ha-card-border-radius: 12px;
+        --error-color: #db4437;
+        --warning-color: #ffa600;
+        --success-color: #43a047;
+        --primary-color: #03a9f4;
+      }
+      :root[data-theme="light"] {
+        --primary-text-color: #212121;
+        --rgb-primary-text-color: 33, 33, 33;
+        --secondary-text-color: #727272;
+        --card-background-color: #ffffff;
+        --ha-card-background: #ffffff;
+        --secondary-background-color: #e5e5e5;
+        --divider-color: rgba(0, 0, 0, 0.12);
+        background: #fafafa;
+      }
+      :root[data-theme="dark"] {
+        --primary-text-color: #e1e1e1;
+        --rgb-primary-text-color: 225, 225, 225;
+        --secondary-text-color: #9b9b9b;
+        --card-background-color: #1c1c1c;
+        --ha-card-background: #1c1c1c;
+        --secondary-background-color: #282828;
+        --divider-color: rgba(225, 225, 225, 0.12);
+        background: #111111;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+        color: var(--primary-text-color);
+      }
+      ha-card {
+        display: block;
+        background: var(--ha-card-background);
+        border-radius: var(--ha-card-border-radius);
+        border: 1px solid var(--divider-color);
+        overflow: hidden;
+      }
+      ha-icon {
+        display: inline-flex;
+        width: 24px;
+        height: 24px;
+      }
+      ha-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import * as mdi from "https://unpkg.com/@mdi/js@7.4.47/mdi.js";
+      import { startDemo } from "./demo.js";
+
+      const params = new URLSearchParams(location.search);
+      const options = {
+        language: params.get("lang") || "en",
+        dark: params.get("theme") !== "light",
+        units: params.get("units") || "metric",
+      };
+      document.documentElement.dataset.theme = options.dark ? "dark" : "light";
+
+      // Stand-ins for the two Home Assistant elements the card uses.
+      customElements.define(
+        "ha-card",
+        class extends HTMLElement {
+          set header(value) {}
+        },
+      );
+      const pathOf = (name) =>
+        mdi[`mdi${name.replace(/^mdi:/, "").replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase())}`];
+      customElements.define(
+        "ha-icon",
+        class extends HTMLElement {
+          static observedAttributes = ["icon"];
+          set icon(value) {
+            this.setAttribute("icon", value);
+          }
+          connectedCallback() {
+            // As Home Assistant's own: 24px unless the card sets --mdc-icon-size.
+            Object.assign(this.style, {
+              display: "inline-flex",
+              flex: "none",
+              width: "var(--mdc-icon-size, 24px)",
+              height: "var(--mdc-icon-size, 24px)",
+            });
+          }
+          attributeChangedCallback() {
+            const path = pathOf(this.getAttribute("icon") || "");
+            this.innerHTML = path
+              ? `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor" style="display:block"><path d="${path}"></path></svg>`
+              : "";
+          }
+        },
+      );
+
+      // The card asks Home Assistant for its words; here they come from the repository.
+      const realFetch = window.fetch.bind(window);
+      window.fetch = (url, init) => {
+        const match = typeof url === "string" && url.match(/^\/adsb_station\/translations\/(.+\.json)$/);
+        return realFetch(match ? `../custom_components/adsb_station/frontend/translations/${match[1]}` : url, init);
+      };
+
+      await import("../custom_components/adsb_station/frontend/adsb-station-card.js");
+
+      const config = JSON.parse(params.get("config") || "{}");
+      const table = config.type === "custom:adsb-station-table-card";
+      const card = document.createElement(table ? "adsb-station-table-card" : "adsb-station-card");
+      const { type, ...rest } = config;
+      card.setConfig(rest);
+      document.body.append(card);
+      startDemo(card, options);
+
+      // Tells the page how tall the card is, so the wide screen fits it.
+      new ResizeObserver(() => {
+        parent.postMessage({ adsbHeight: Math.ceil(document.body.getBoundingClientRect().bottom) }, "*");
+      }).observe(document.body);
+    </script>
+  </body>
+</html>
