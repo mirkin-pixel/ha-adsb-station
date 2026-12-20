@@ -7,6 +7,8 @@
   <img src="../images/card-map-light-nl.png" alt="De stationskaart op een landkaart: vliegtuigen rond een station tussen Schiphol en Utrecht, elk in de kleur van zijn hoogte met het spoor van de laatste vijf minuten, een KLM Boeing 737-800 overhead op weg naar Schiphol, een aangetikte Transavia met zijn route en waar hij het dichtst langskomt, de vliegtuigen dichtbij en de cijfers van het station als badges bovenaan" width="640">
 </picture>
 
+**Probeer hem eerst:** [de kaart in je browser](https://mirkin-pixel.github.io/ha-adsb-station/playground/), met een verzonnen lucht. Je hoeft niets te installeren.
+
 ADS-B Station leest de ADS-B-ontvanger uit die je zelf draait, op je eigen netwerk, en blijft werken als het internet eruit ligt. Het maakt niet uit aan welk netwerk je voedt, of aan geen enkel.
 
 ## Wat je krijgt
