@@ -43,7 +43,7 @@ readsb kent drie tuners die 1090 MHz slecht ontvangen: de FC0012, FC0013 en FC25
 
 ### Geen route of foto
 
-**Oorzaak:** het opzoeken staat uit, het vliegtuig is geen van de toestellen die opgezocht worden (dichtbij, op het punt over te komen, op de watchlist, of aangetikt op de kaart), of niemand kent zijn route of heeft hem gefotografeerd.
+**Oorzaak:** het opzoeken staat uit, het vliegtuig is geen van de toestellen die opgezocht worden (dichtbij, op het punt over te komen, op de watchlist, of aangetikt op de kaart), of niemand kent zijn route of heeft hem gefotografeerd. Een foto op de website van Planespotters kan ook door de fotograaf buiten hun API gehouden worden.
 
 **Oplossing:** zet het opzoeken aan onder **Configureren**; zie [Waar een vlucht heen gaat](routes.md) en [Hoe hij eruitziet](photos.md) voor welke toestellen er gevraagd worden.
 
