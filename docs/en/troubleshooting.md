@@ -43,7 +43,7 @@ readsb knows three tuners that receive 1090 MHz badly: the FC0012, FC0013 and FC
 
 ### No route or photo
 
-**Cause:** the lookup is off, the aircraft is none of the ones looked up (nearby, about to come over, on the watchlist, or tapped on the card), or nobody knows its route or has photographed it.
+**Cause:** the lookup is off, the aircraft is none of the ones looked up (nearby, about to come over, on the watchlist, or tapped on the card), or nobody knows its route or has photographed it. A photo on the Planespotters website can also be kept out of their API by its photographer.
 
 **Fix:** switch the lookup on under **Configure**; see [Where a flight is going](routes.md) and [What it looks like](photos.md) for which aircraft are asked about.
 
