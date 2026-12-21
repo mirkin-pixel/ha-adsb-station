@@ -62,4 +62,4 @@ A display without a screen to tap, such as an e-ink frame, needs a different way
 
 ## When there is none
 
-A good share of private, military and newly delivered aircraft has no photo, and the attributes are then simply absent. On a busy sky the photo can also arrive a poll after the aircraft does, because only three are looked up at a time, so the passage event of that aircraft goes without one. If Planespotters cannot be reached, that poll has no new photos and a later one asks again; the aircraft entities never depend on it.
+A good share of private, military and newly delivered aircraft has no photo, and the attributes are then simply absent. An aircraft can also have a photo on the Planespotters website and still get none here: photographers can keep their photos out of the API the integration asks. On a busy sky the photo can also arrive a poll after the aircraft does, because only three are looked up at a time, so the passage event of that aircraft goes without one. If Planespotters cannot be reached, that poll has no new photos and a later one asks again; the aircraft entities never depend on it.
