@@ -7,4 +7,4 @@ mypy==2.4.1
 hassil==3.13.1
 # habluetooth 10 removed recover_adapter, which the test fixtures of
 # pytest-homeassistant-custom-component still patch.
-habluetooth==7.1.2
+habluetooth==10.0.1
