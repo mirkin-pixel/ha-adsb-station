@@ -7,9 +7,9 @@ from typing import Any
 
 from aiohttp import ClientError
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
-from pytest_homeassistant_custom_component.typing import WebSocketGenerator
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.typing import WebSocketGenerator
 
 from custom_components.adsb_station.const import OUTLINE_INTERVAL
 from custom_components.adsb_station.websocket import SUBSCRIBE_AIRCRAFT

@@ -2,14 +2,35 @@
 
 from __future__ import annotations
 
+import importlib
+import sys
 from typing import Any
+
+try:
+    import pytest_homeassistant  # noqa: F401
+except ImportError:
+    # The oldest supported Home Assistant predates pytest-homeassistant, so
+    # there the package it replaced is offered under the new name.
+    for _module in (
+        "",
+        ".common",
+        ".typing",
+        ".test_util",
+        ".test_util.aiohttp",
+        ".components",
+        ".components.recorder",
+        ".components.recorder.common",
+    ):
+        sys.modules[f"pytest_homeassistant{_module}"] = importlib.import_module(
+            f"pytest_homeassistant_custom_component{_module}"
+        )
 
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.adsb_station.api import build_candidate_urls
 from custom_components.adsb_station.const import (
@@ -496,6 +517,25 @@ def our_device(
     if device is None or entry.entry_id not in device.config_entries:
         return None
     return device
+
+
+def repair_flows(hass: HomeAssistant) -> Any:
+    """Return the repair flow manager, on any supported Home Assistant."""
+    data = hass.data["repairs"]
+    if hasattr(data, "flow_manager"):
+        return data.flow_manager
+    return data["flow_manager"]
+
+
+async def start_repair(hass: HomeAssistant, issue_id: str) -> Any:
+    """Start the repair flow of an issue.
+
+    Newer releases read the issue from the context, the oldest supported one
+    from the data, so both are given.
+    """
+    return await repair_flows(hass).async_init(
+        DOMAIN, context={"issue_id": issue_id}, data={"issue_id": issue_id}
+    )
 
 
 def metres(feet: float) -> int:
