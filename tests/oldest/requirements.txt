@@ -5,6 +5,7 @@
 #
 # Kept out of the repository root so Dependabot leaves it alone: it updates
 # every requirements file there, and these pins are the point of the file.
+# pytest-homeassistant has no release for 2025.7, so its predecessor is used.
 pytest-homeassistant-custom-component==0.13.264
 # What the conversation integration of that release requires, so the sentence
 # files are parsed by the same version that will read them.
