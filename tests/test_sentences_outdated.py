@@ -8,8 +8,8 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.adsb_station.const import DOMAIN, ISSUE_SENTENCES
 from custom_components.adsb_station.sentences import (
@@ -18,7 +18,7 @@ from custom_components.adsb_station.sentences import (
     async_check_sentences,
 )
 
-from .conftest import setup_integration
+from .conftest import repair_flows, setup_integration, start_repair
 
 
 def _issues(hass: HomeAssistant) -> list[str]:
@@ -78,8 +78,8 @@ async def test_an_old_copy_is_copied_again_from_the_repair(
     [issue_id] = _issues(hass)
 
     assert await async_setup_component(hass, "repairs", {})
-    flows = hass.data["repairs"]["flow_manager"]
-    result = await flows.async_init(DOMAIN, data={"issue_id": issue_id})
+    flows = repair_flows(hass)
+    result = await start_repair(hass, issue_id)
     assert result["type"] is FlowResultType.MENU
     result = await flows.async_configure(result["flow_id"], {"next_step_id": "update"})
     await hass.async_block_till_done()
@@ -101,8 +101,8 @@ async def test_a_copy_kept_on_purpose_is_asked_about_once(
     [issue_id] = _issues(hass)
 
     assert await async_setup_component(hass, "repairs", {})
-    flows = hass.data["repairs"]["flow_manager"]
-    result = await flows.async_init(DOMAIN, data={"issue_id": issue_id})
+    flows = repair_flows(hass)
+    result = await start_repair(hass, issue_id)
     result = await flows.async_configure(result["flow_id"], {"next_step_id": "keep"})
 
     assert result["type"] is FlowResultType.ABORT

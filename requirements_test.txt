@@ -1,10 +1,11 @@
-pytest-homeassistant-custom-component==0.13.375
+pytest-homeassistant==2026.12.3
+# For the coverage floor; the package above leaves it out.
+pytest-cov==7.1.0
 ruff==0.17.8
 mypy==2.5.0
 # Parses the sentence files we ship, which nothing else does: they reach
 # Home Assistant as text and a mistake in one is only found by trying it.
-# Pinned to what the conversation integration requires.
-hassil==3.13.1
-# habluetooth 10 removed recover_adapter, which the test fixtures of
-# pytest-homeassistant-custom-component still patch.
-habluetooth==7.1.2
+# Left unpinned on purpose: scripts/install_test_deps.py installs it at the
+# version Home Assistant's conversation integration requires, so the files are
+# parsed by the same hassil that reads them at home.
+hassil

@@ -12,8 +12,8 @@ from homeassistant.setup import async_setup_component
 from homeassistant.util.location import distance
 from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.adsb_station.const import (
     CONF_AIRCRAFT_URL,
@@ -38,8 +38,10 @@ from .conftest import (
     HOME_LATITUDE,
     HOME_LONGITUDE,
     MOCK_ALIAS,
+    repair_flows,
     set_responses,
     setup_integration,
+    start_repair,
 )
 from .test_config_flow import _start_user_step
 from .test_passages import OVERHEAD, poll
@@ -237,8 +239,8 @@ async def test_a_unit_set_by_hand_is_offered_to_follow_again(
     assert [key[1] for key in ir.async_get(hass).issues] == [issue_id]
 
     assert await async_setup_component(hass, "repairs", {})
-    flows = hass.data["repairs"]["flow_manager"]
-    result = await flows.async_init(DOMAIN, data={"issue_id": issue_id})
+    flows = repair_flows(hass)
+    result = await start_repair(hass, issue_id)
     assert result["type"] is FlowResultType.MENU
     assert result["menu_options"] == ["follow", "keep"]
     assert result["description_placeholders"]["station"] == entry.title
@@ -281,9 +283,9 @@ async def test_a_unit_set_by_hand_can_be_kept(
     assert await setup_integration(hass, entry)
     assert await async_setup_component(hass, "repairs", {})
     issue_id = set_by_hand_issue_id(entry.entry_id)
-    flows = hass.data["repairs"]["flow_manager"]
+    flows = repair_flows(hass)
 
-    result = await flows.async_init(DOMAIN, data={"issue_id": issue_id})
+    result = await start_repair(hass, issue_id)
     result = await flows.async_configure(result["flow_id"], {"next_step_id": "keep"})
     await hass.async_block_till_done()
 
@@ -388,9 +390,9 @@ async def test_the_repair_sets_the_units_and_goes(
     entry = await _upgraded(hass, mock_config_entry)
     assert await async_setup_component(hass, "repairs", {})
     issue_id = units_issue_id(entry.entry_id)
-    flows = hass.data["repairs"]["flow_manager"]
+    flows = repair_flows(hass)
 
-    result = await flows.async_init(DOMAIN, data={"issue_id": issue_id})
+    result = await start_repair(hass, issue_id)
     assert result["type"] is FlowResultType.FORM
     assert result["description_placeholders"] == {
         "station": entry.title,

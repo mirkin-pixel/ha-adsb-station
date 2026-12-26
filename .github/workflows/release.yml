@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install test dependencies
-        run: pip install -r requirements_test.txt
+        run: python scripts/install_test_deps.py
       - name: Ruff
         run: |
           ruff check .

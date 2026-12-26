@@ -7,8 +7,8 @@ import json
 from homeassistant.components.diagnostics import REDACTED
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.adsb_station.const import CONF_AIRCRAFT_URL, CONF_WATCHLIST
 from custom_components.adsb_station.diagnostics import (

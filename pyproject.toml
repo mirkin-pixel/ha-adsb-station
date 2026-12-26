@@ -1,8 +1,10 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-# Stands in for what Home Assistant expects of a POSIX host. A no-op on Linux.
-addopts = "-p pytest_windows"
+asyncio_default_fixture_loop_scope = "function"
+# pytest_windows stands in for a POSIX host, a no-op on Linux. no:respx lets
+# Home Assistant replace httpx before respx's plugin imports it.
+addopts = "-p pytest_windows -p no:respx"
 pythonpath = ["."]
 
 [tool.coverage.run]
