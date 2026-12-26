@@ -1,15 +1,9 @@
 """Install the test dependencies at the versions Home Assistant itself ships.
 
-The `homeassistant` package on PyPI leaves most of what its integrations need
-unpinned. Home Assistant pins those in its own `package_constraints.txt`, so a
-real installation always runs one known set, but a plain `pip install` takes
-the newest of each instead. Then a release of, say, habluetooth that Home
-Assistant has not moved to yet breaks every test overnight, and hassil drifts
-away from the version that reads the sentence files at home.
-
-So this installs `requirements_test.txt` with the constraints of the Home
-Assistant version pytest-homeassistant-custom-component pins. That version is
-read from the package, so it follows along when Dependabot bumps it.
+A plain pip install takes the newest of everything Home Assistant leaves
+unpinned, so a new release of, say, habluetooth can break every test overnight.
+This installs with Home Assistant's own package_constraints.txt instead, for
+the version pytest-homeassistant pins.
 
     python scripts/install_test_deps.py
 """
@@ -24,7 +18,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIREMENTS = ROOT / "requirements_test.txt"
-PLUGIN = "pytest-homeassistant-custom-component"
+PLUGIN = "pytest-homeassistant"
 CONSTRAINTS = (
     "https://raw.githubusercontent.com/home-assistant/core/"
     "{version}/homeassistant/package_constraints.txt"
