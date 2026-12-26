@@ -6,7 +6,7 @@ Contributions are welcome. An issue first is appreciated for anything larger tha
 
 ## Getting set up
 
-Python 3.14 or newer, and nothing else:
+Python 3.14.2 or newer, and nothing else:
 
 ```bash
 python -m venv .venv
@@ -14,7 +14,7 @@ python -m venv .venv
 python scripts/install_test_deps.py
 ```
 
-There is no Home Assistant installation to keep alongside this. The tests bring their own through [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component), which pins the Home Assistant version they run against. The script installs everything else at the versions that Home Assistant release ships, as a real installation would.
+There is no Home Assistant installation to keep alongside this. The tests bring their own through [pytest-homeassistant](https://pypi.org/project/pytest-homeassistant/), Home Assistant's own test package, which pins the Home Assistant version they run against. The script installs everything else at the versions that Home Assistant release ships, as a real installation would.
 
 ## Checks
 

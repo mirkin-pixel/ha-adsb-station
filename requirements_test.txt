@@ -1,4 +1,6 @@
-pytest-homeassistant-custom-component==0.13.375
+pytest-homeassistant==2026.12.3
+# For the coverage floor; the package above leaves it out.
+pytest-cov==7.1.0
 ruff==0.17.8
 mypy==2.5.0
 # Parses the sentence files we ship, which nothing else does: they reach

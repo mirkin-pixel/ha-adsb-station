@@ -91,7 +91,7 @@ From 1.0 on, an upgrade within the same major version does not break what you bu
 
 ## Development
 
-Working on the integration itself is covered in [CONTRIBUTING.md](CONTRIBUTING.md). It needs Python 3.14 or newer and nothing else: no Home Assistant installation of your own.
+Working on the integration itself is covered in [CONTRIBUTING.md](CONTRIBUTING.md). It needs Python 3.14.2 or newer and nothing else: no Home Assistant installation of your own.
 
 ```bash
 pip install -r requirements_test.txt
