@@ -21,11 +21,16 @@ categories:
   - title: "🌍 Translations"
     when:
       label: "weblate"
+  - title: "🗺️ Reference data"
+    when:
+      label: "reference-data"
+  # Folded away: rarely what a reader of the release notes is after.
   - title: "⬆️ Dependency updates"
-    collapse-after: 5
+    collapse-after: 0
     when:
       label: "dependencies"
   - title: "🧰 Other changes"
+    collapse-after: 0
   - type: pre-exclude
     when:
       label: "release"
@@ -46,3 +51,4 @@ template: |
   $CHANGES
 
   **Full changelog**: https://github.com/mirkin-pixel/ha-adsb-station/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
+  

@@ -27,3 +27,6 @@ github_actions:
 # A pull request from Weblate, so the release notes list it under Translations.
 weblate:
   - head-branch: ["^weblate-"]
+
+reference-data:
+  - head-branch: ["^reference-tables$"]
