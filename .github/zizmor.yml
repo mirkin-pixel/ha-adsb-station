@@ -1,0 +1,8 @@
+# Home Assistant's two validators run at their newest, as its docs show.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "home-assistant/actions/hassfest": ref-pin
+        "hacs/action": ref-pin
+        "*": hash-pin
