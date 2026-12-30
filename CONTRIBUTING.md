@@ -42,7 +42,7 @@ npm run format        # layout, by Prettier; CI runs format:check
 
 `hacs.json` says which Home Assistant this needs at least: 2025.7. CI runs the tests against that release too, on the Python 3.13 it runs on, from `tests/oldest/requirements.txt`. That file sits outside the root on purpose: Dependabot updates every requirements file in the root, and a pin it raised would quietly stop testing the oldest release at all. Two things follow from it. The code may not use anything newer than Python 3.13, which ruff enforces through `target-version`. And it may not lean on a Home Assistant API that 2025.7 lacks; the tests that need one, such as asking the device registry for an entry's own device, go through a helper in `tests/conftest.py` that falls back on what the old release has. Raising the minimum is allowed in a minor version: change `hacs.json`, the README and `tests/oldest/requirements.txt` together.
 
-That is everything CI can tell you about the code, so there is no need to push a branch to find out whether something is broken. Two workflow jobs are left over, hassfest and HACS validation, and they check the manifest and the repository layout rather than the code. Both run as containers, so they stay in CI; nothing they check changes on a normal code change.
+That is everything CI can tell you about the code, so there is no need to push a branch to find out whether something is broken. Two workflow jobs are left over, hassfest and Marketplace validation, and they check the manifest and the repository layout rather than the code. Both run as containers, so they stay in CI; nothing they check changes on a normal code change.
 
 ### The upcoming Home Assistant
 
