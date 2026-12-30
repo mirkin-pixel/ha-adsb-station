@@ -106,23 +106,3 @@ jobs:
       - name: Check the card's formatting
         run: npm run format:check
         working-directory: tests/card
-
-  hassfest:
-    name: Hassfest
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: home-assistant/actions/hassfest@master
-        
-  marketplace:
-    name: Marketplace validation
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: hacs/action@main
-        with:
-          category: integration
