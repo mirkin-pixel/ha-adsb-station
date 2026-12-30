@@ -1,5 +1,5 @@
 # Runs what CI runs of the code itself: ruff, mypy, then the tests with coverage.
-# The other two workflow jobs, hassfest and HACS validation, read the manifest
+# The other two workflow jobs, hassfest and Marketplace validation, read the manifest
 # and the repository layout rather than the code, and need a container.
 $ErrorActionPreference = "Stop"
 
