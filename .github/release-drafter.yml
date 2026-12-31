@@ -35,6 +35,11 @@ categories:
     when:
       label: "release"
 
+# Puts the heading of a folded category on the line that opens it.
+replacers:
+  - search: '/### (.+)\n\n<details>\n<summary>(.+)<\/summary>/g'
+    replace: "<details>\n<summary><b>$1</b> ($2)</summary>"
+
 template: |
   Clear skies! ✈️ Every ⭐ on [GitHub](https://github.com/mirkin-pixel/ha-adsb-station) puts ADS-B Station on another spotter's radar, and [sponsoring](https://github.com/sponsors/mirkin-pixel) keeps the station on the air.
 
