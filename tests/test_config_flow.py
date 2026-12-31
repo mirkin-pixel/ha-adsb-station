@@ -43,9 +43,11 @@ from .conftest import (
     MOCK_ALIAS,
     MOCK_HOST,
     MOCK_MONITOR,
+    MOCK_PIAWARE,
     MOCK_RECEIVER,
     MOCK_RECEIVER_READSB,
     MOCK_STATS,
+    PIAWARE_URL,
     RECEIVER_UNIQUE_ID,
     STATS_URL,
     mock_no_aircraft_endpoints,
@@ -730,10 +732,13 @@ async def test_options_say_where_distances_are_measured_from(
 
 
 async def test_options_of_a_feeder_measure_nothing(
-    hass: HomeAssistant, mock_piaware_entry: MockConfigEntry
+    hass: HomeAssistant,
+    mock_piaware_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
 ) -> None:
     """Test that a feeder without a decoder gets no sentence about distances."""
-    mock_piaware_entry.add_to_hass(hass)
+    aioclient_mock.get(PIAWARE_URL, json=MOCK_PIAWARE)
+    assert await setup_integration(hass, mock_piaware_entry)
 
     result = await hass.config_entries.options.async_init(mock_piaware_entry.entry_id)
 
